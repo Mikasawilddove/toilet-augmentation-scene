@@ -1,0 +1,91 @@
+manifest_version: '1.0'
+batch: phase1_static_audit
+stain_id: Stain_01
+stain_mesh_prim_path: /Root/Augmentation_01/dirt/dirt_water_01
+material_prim_path: /Root/Augmentation_01/dirt/Looks/water_dirt
+texture_path: /home/stardust/mock_czs/dirt_stain.png
+floor_prim_path: /Root/Base/Floor_0000
+robot_root_prim_path: /Root/x
+cleaning_tool_prim_paths:
+- /Root/x/mecanum730_xms5_gripper/wheel_fl_link/CleaningAnchor
+- /Root/x/mecanum730_xms5_gripper/wheel_fr_link/CleaningAnchor
+- /Root/x/mecanum730_xms5_gripper/wheel_rl_link/CleaningAnchor
+- /Root/x/mecanum730_xms5_gripper/wheel_rr_link/CleaningAnchor
+plane_world_position:
+- -0.5272637500874695
+- -0.6034723697112088
+- 0.005
+plane_world_orientation:
+- 0.0
+- 0.0
+- 0.0
+- 1.0
+plane_world_size:
+- 1.0
+- 1.0
+- 0.0
+plane_local_bb_min:
+- -0.5
+- -0.5
+- 0.0
+plane_local_bb_max:
+- 0.5
+- 0.5
+- 0.0
+cleaning_tool_local_position:
+- 0.0
+- 0.0
+- 0.0
+cleaning_tool_local_orientation:
+- 0.0
+- 0.0
+- 0.0
+- 1.0
+cleaning_tool_offset_note: Offset (0,0,0) — wheel radius TBC from binary USDC
+visual_only: true
+has_collider: false
+has_rigid_body: false
+physics_material: null
+plane_floor_gap_mm: 5.0
+plane_coplanar: true
+plane_normal:
+- 0
+- 0
+- 1
+uv:
+  has_primvars_st: true
+  interpolation: faceVarying
+  covers_unit_square: true
+  uv_min:
+  - 0.0
+  - 0.0
+  uv_max:
+  - 1.0
+  - 1.0
+  winding: CCW
+  winding_consistent: true
+material:
+  binding_path: /Root/Augmentation_01/dirt/Looks/water_dirt
+  diffuse_texture: /home/stardust/mock_czs/dirt_stain.png
+  opacity_texture: /home/stardust/mock_czs/dirt_stain.png
+  enable_opacity: true
+  enable_opacity_texture: true
+  opacity_mode: 0
+  opacity_constant: 1.0
+  opacity_threshold: 0.0
+  alpha_info:
+    size:
+    - 1254
+    - 1254
+    mode: RGBA
+    alpha_min: 0
+    alpha_max: 255
+    alpha_has_zero: true
+    alpha_has_full: true
+coordinate_chain:
+  world_to_local: P_local = T_stain^-1 * P_world
+  local_to_uv: u = x_local + 0.5, v = y_local + 0.5
+  note: 基于实际 Mesh 几何和 primvars:st，非 world XY bbox
+classification: PHASE1_PASS
+modified_production_assets: false
+phase1_ready: true

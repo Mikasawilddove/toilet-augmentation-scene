@@ -1,0 +1,62 @@
+#usda 1.0
+(
+    defaultPrim = "mecanum730_xms5_gripper"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = """CleaningAnchor reference prims for dirt-stain cleaning simulation.
+
+Each anchor is a child Xform of a wheel link, positioned at the wheel-ground
+contact point. This layer overlays additional children on the robot articulation
+without modifying the production robot USD.
+
+Wheel contact offset (Z): -wheel_radius from wheel link origin.
+Exact radius TBD — runtime verification needed.
+"""
+)
+
+over "mecanum730_xms5_gripper"
+{
+    over "wheel_fl_link"
+    {
+        def Xform "CleaningAnchor" (
+            doc = "Front-left wheel brush contact point with ground plane"
+        )
+        {
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    over "wheel_fr_link"
+    {
+        def Xform "CleaningAnchor" (
+            doc = "Front-right wheel brush contact point with ground plane"
+        )
+        {
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    over "wheel_rl_link"
+    {
+        def Xform "CleaningAnchor" (
+            doc = "Rear-left wheel brush contact point with ground plane"
+        )
+        {
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    over "wheel_rr_link"
+    {
+        def Xform "CleaningAnchor" (
+            doc = "Rear-right wheel brush contact point with ground plane"
+        )
+        {
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
