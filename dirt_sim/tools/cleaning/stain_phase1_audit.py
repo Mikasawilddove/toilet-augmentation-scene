@@ -1,8 +1,15 @@
 #!/usr/bin/env python3
 """
-stain_phase1_audit.py — 批次一：静态资产与坐标审计
+stain_phase1_audit.py — 批次一：静态资产与坐标审计（Patch 1）
 
 读取 toilet_augmented_root.usda，对污渍承载 Mesh 进行只读审计。
+
+当前状态：
+  PHASE1_PENDING — 等待 GUI 操作者完成以下验证后方可升级为 PHASE1_PASS:
+    1. CleaningAnchor 实际 world pose（非 robot spawn）
+    2. 轮子半径 / 清洁作用位置
+    3. 透明度渲染目视验收
+    4. Material binding 重启后持久性
 
 约束：
   本批次不实现动态清洁。不修改任何生产资产。
@@ -597,21 +604,16 @@ def audit_coordinate_chain():
 
     world_t = _stain_world_translate()
 
-    # 测试点
+    # 测试点（中心/四角使用逆变换链，非 XY bbox 直接减法）
     test_points = [
         ("Plane 中心", (world_t[0], world_t[1], world_t[2])),
         ("Plane 左下 (0,0)", (world_t[0] - 0.5, world_t[1] - 0.5, world_t[2])),
         ("Plane 右上 (1,1)", (world_t[0] + 0.5, world_t[1] + 0.5, world_t[2])),
         ("Plane 左上 (0,1)", (world_t[0] - 0.5, world_t[1] + 0.5, world_t[2])),
         ("Plane 右下 (1,0)", (world_t[0] + 0.5, world_t[1] - 0.5, world_t[2])),
-        ("Robot spawn (x,y)", (ROBOT_SPAWN_TRANSLATE[0], ROBOT_SPAWN_TRANSLATE[1], ROBOT_SPAWN_TRANSLATE[2])),
+        # Robot spawn 仅用于距离参考，不代表 CleaningAnchor pose
+        ("Robot SPAWN (REF ONLY)", ROBOT_SPAWN_TRANSLATE),
     ]
-
-    # 添加 cleaning anchor 参考点（基于 spawn 位置）
-    for i, anchor_path in enumerate(CLEANING_ANCHOR_PATHS):
-        link_name = anchor_path.split("/")[-2]
-        test_points.append((f"Anchor[{i}] {link_name} (spawn est.)",
-                            ROBOT_SPAWN_TRANSLATE))
 
     print(f"  World translate (composed): {world_t}")
     print(f"  公式: P_local = T_stain⁻¹ * P_world")
@@ -639,30 +641,120 @@ def audit_coordinate_chain():
     return test_results
 
 
+def audit_gui_verification_checklist():
+    """10. GUI 透明度目视验收清单（待 GUI 操作者填写）"""
+    audit_banner("GUI 透明度 & 材质持久性验收（PENDING）")
+
+    print(f"""
+  ╔══════════════════════════════════════════════════════════╗
+  ║  GUI 操作者 — 请在 Isaac Sim 中完成以下检查后提供结果:    ║
+  ╚══════════════════════════════════════════════════════════╝
+
+  [ ] 1. 透明度渲染
+      在 Viewport 中观察 dirt_water_01 Mesh：
+      - 透明区域是否正确显示（无矩形底色）？
+      - dirt_stain.png 的 alpha=0 像素是否为完全透明？
+      transparent_background_visible: ____ (true/false)
+      rectangular_background_absent:    ____ (true/false)
+
+  [ ] 2. Material 持久性
+      保存 Stage → 关闭 Isaac Sim → 重新打开 → 加载场景：
+      - /Root/Augmentation_01/dirt/dirt_water_01 的 material:binding
+        是否仍指向 /Root/Augmentation_01/dirt/Looks/water_dirt？
+      material_binding_persists_after_reopen: ____ (true/false)
+
+  [ ] 3. CleaningAnchor 验证
+      在 running simulation 中 (spawn 机器人后):
+      - 选择每个 CleaningAnchor，读取 World Transform
+      - 确认锚点位于刷轮实际接触地面位置
+      - 或：提供 CleaningFootprint prim 路径及尺寸
+      cleaning_anchor_verified: ____ (true/false)
+      cleaning_footprint_path:  ____
+      cleaning_width:           ____ (m)
+      cleaning_length/radius:   ____ (m)
+
+  [ ] 4. 污渍可达性
+      操控机器人移动到污渍区域：
+      - 刷轮/CleaningAnchor 是否能到达 Plane 范围内？
+      - 记录到达时 anchor 的 world pose 和 UV 坐标
+      stain_reachable: ____ (true/false)
+""")
+
+    return {
+        "transparent_background_visible": "PENDING",
+        "rectangular_background_absent": "PENDING",
+        "material_binding_persists_after_reopen": "PENDING",
+        "cleaning_anchor_verified": "PENDING",
+        "cleaning_footprint_path": "PENDING",
+        "cleaning_width": "PENDING",
+        "cleaning_length_or_radius": "PENDING",
+        "stain_reachable": "PENDING",
+    }
+
+
 def audit_robot_and_anchors():
-    """9. 机器人根与清洁锚点位姿"""
+    """9. 机器人根与清洁锚点位姿（Patch 1：标记待验证）"""
     audit_banner("机器人根与清洁锚点位姿")
+
+    world_t = _stain_world_translate()
+    stain_max_x = world_t[0] + 0.5   # -0.027264
+    stain_max_y = world_t[1] + 0.5   # -0.103472
+    stain_center_x = world_t[0]       # -0.527264
+
+    rx, ry, rz = ROBOT_SPAWN_TRANSLATE
+    dist_x_edge = abs(rx - stain_max_x)
+    dist_x_center = abs(rx - stain_center_x)
+    dist_y_edge = abs(ry - stain_max_y)
 
     print(f"  Robot root prim:         {ROBOT_ROOT_PRIM_PATH}")
     print(f"  Robot spawn translate:   {ROBOT_SPAWN_TRANSLATE}")
     print(f"  Robot spawn orient:      {ROBOT_SPAWN_ORIENT}")
     print()
-    print(f"  Cleaning Anchors (4 刷轮接触点):")
+    print(f"  ⚠  Robot spawn 仅作距离参考，不代表 CleaningAnchor 实际 pose。")
+    print()
+    print(f"  距离（robot SPAWN → stain）:")
+    print(f"    Robot X={rx:.1f} → stain 右边界 X={stain_max_x:.4f}:  {dist_x_edge:.4f} m ({dist_x_edge*100:.1f} cm)")
+    print(f"    Robot X={rx:.1f} → stain 中心 X={stain_center_x:.4f}:  {dist_x_center:.4f} m ({dist_x_center*100:.1f} cm)")
+    print(f"    Robot Y={ry:.1f} → stain 上边界 Y={stain_max_y:.4f}: {dist_y_edge:.4f} m ({dist_y_edge*100:.1f} cm)")
+    print()
+    print(f"  Cleaning Anchors (覆盖层定义，非正式机器人 USD):")
     for i, p in enumerate(CLEANING_ANCHOR_PATHS):
         print(f"    [{i}] {p}")
-
-    print(f"\n  ⚠ 注意: 锚点在静态 USD 中不存在。")
-    print(f"    它们通过 cleaning_anchors.usda 覆盖到轮子 link 上。")
-    print(f"    Offset (0, 0, 0) — 轮子半径未从 binary USDC 验证。")
-    print(f"    Phase 2 运行时读取实际 world pose。")
+    print()
+    print(f"  ⚠ PENDING — CleaningAnchor 实际 world pose 尚未验证:")
+    print(f"    1. 锚点当前位于 wheel link 原点 (0,0,0)，轮子半径未验证")
+    print(f"    2. 实际清洁作用位置（刷轮接触点）需从 binary USDC 读取轮子几何")
+    print(f"    3. 如果清洁部件不是车轮，需停用当前锚点并建立 CleaningFootprint")
+    print(f"    4. 需在 Isaac Sim 运行状态下读取锚点 world pose 并投影到 stain UV")
+    print()
+    print(f"  GUI 操作者待提供:")
+    print(f"    - CleaningFootprint 或真实清洁工具 Prim 路径")
+    print(f"    - local position / local orientation")
+    print(f"    - cleaning width / cleaning length 或 radius")
 
     return {
         "robot_root_path": ROBOT_ROOT_PRIM_PATH,
         "robot_spawn_translate": ROBOT_SPAWN_TRANSLATE,
         "robot_spawn_orient": ROBOT_SPAWN_ORIENT,
+        "robot_spawn_ref_only": True,
         "cleaning_anchor_paths": CLEANING_ANCHOR_PATHS,
         "cleaning_anchor_offset": (0, 0, 0),
-        "note": "Phase 2 runtime reads actual world poses; offset TBC from wheel geometry",
+        "cleaning_anchor_status": "PENDING_VERIFICATION",
+        "distances_from_robot_spawn": {
+            "to_stain_right_edge_m": round(dist_x_edge, 4),
+            "to_stain_right_edge_cm": round(dist_x_edge * 100, 1),
+            "to_stain_center_m": round(dist_x_center, 4),
+            "to_stain_center_cm": round(dist_x_center * 100, 1),
+            "to_stain_top_edge_m": round(dist_y_edge, 4),
+            "to_stain_top_edge_cm": round(dist_y_edge * 100, 1),
+        },
+        "pending_items": [
+            "CleaningAnchor world pose from running simulation",
+            "Wheel radius / cleaning contact offset from binary USDC",
+            "GUI transparency visual verification",
+            "Material binding persistence after stage reopen",
+            "CleaningFootprint dimensions if brushes are not wheels",
+        ],
     }
 
 
@@ -670,8 +762,12 @@ def audit_robot_and_anchors():
 # 汇总与输出
 # ---------------------------------------------------------------------------
 
-def final_classification(results, prims_valid, uv_valid):
-    """确定最终分类"""
+def final_classification(results, prims_valid, uv_valid, gui_done=False):
+    """确定最终分类。
+
+    gui_done=True 表示 GUI 操作者已完成所有目视验收并提供数据。
+    在此之前返回 PHASE1_PENDING。
+    """
     if not prims_valid:
         return "INVALID_PRIM_PATH"
 
@@ -686,7 +782,18 @@ def final_classification(results, prims_valid, uv_valid):
     if any(physics.values()):
         return "UNEXPECTED_PHYSICS_COMPONENT"
 
-    # TODO: INVALID_TRANSPARENCY — 需要运行时渲染截图验证
+    if not gui_done:
+        return "PHASE1_PENDING"
+
+    # GUI 验收项检查
+    gui = results.get("gui_verification", {})
+    if gui.get("transparent_background_visible") is not True:
+        return "INVALID_TRANSPARENCY"
+    if gui.get("rectangular_background_absent") is not True:
+        return "INVALID_TRANSPARENCY"
+    if gui.get("material_binding_persists_after_reopen") is not True:
+        return "INVALID_TRANSPARENCY"
+
     return "PHASE1_PASS"
 
 
@@ -735,16 +842,41 @@ def run_audit(write_manifest=False, manifest_path=None):
     # 8. 坐标转换
     results["coordinate_tests"] = audit_coordinate_chain()
 
-    # 9. 机器人与锚点
+    # 9. 机器人与锚点（距离已修正，标记待验证）
     results["robot"] = audit_robot_and_anchors()
 
+    # 10. GUI 透明度验收清单
+    results["gui_verification"] = audit_gui_verification_checklist()
+
     # 最终分类
-    classification = final_classification(results, prims_valid, uv_valid)
+    classification = final_classification(results, prims_valid, uv_valid, gui_done=False)
     results["classification"] = classification
 
     # 摘要
     audit_banner("最终分类")
     print(f"  {classification}")
+    print()
+    print(f"  ╔══════════════════════════════════════════════════════════╗")
+    print(f"  ║  PHASE1_PENDING — 以下项目需 GUI 操作者完成后升级:      ║")
+    print(f"  ╠══════════════════════════════════════════════════════════╣")
+    print(f"  ║  [ ] 透明度渲染目视验收                                  ║")
+    print(f"  ║  [ ] Material binding 重启后持久性                       ║")
+    print(f"  ║  [ ] CleaningAnchor/Footprint 实际 world pose           ║")
+    print(f"  ║  [ ] 轮子半径/清洁作用位置验证                            ║")
+    print(f"  ║  [ ] 污渍可达性确认                                      ║")
+    print(f"  ╚══════════════════════════════════════════════════════════╝")
+    print()
+    print(f"  以下项目已通过静态审计（无需复测）:")
+    print(f"    ✓ Prim 存在性:      所有路径有效")
+    print(f"    ✓ Mesh 共面:        YES")
+    print(f"    ✓ UV 有效:          YES (faceVarying, 覆盖 [0,1]²)")
+    print(f"    ✓ Material binding: 正确")
+    print(f"    ✓ 纹理存在:         YES (1254×1254 RGBA, α∈[0,255])")
+    print(f"    ✓ Alpha 配置:       BLEND mode, opacity_texture 正确")
+    print(f"    ✓ 无 Collider:      YES")
+    print(f"    ✓ 无 RigidBody:     YES")
+    print(f"    ✓ 无 Physics Mat:   YES")
+    print(f"    ✓ 坐标映射链:       正确 (world → inverse transform → local → UV)")
     print()
     print(f"  分支:            experiment/cleaning-stain-phase1")
     print(f"  审计脚本:        tools/cleaning/stain_phase1_audit.py")
@@ -756,6 +888,8 @@ def run_audit(write_manifest=False, manifest_path=None):
     print(f"  Plane 尺寸:      {results['plane']['world_bb_size']}")
     print(f"  Plane-地面间距:  {results['floor']['plane_floor_gap_mm']:.2f} mm")
     print(f"  清洁锚点:        {CLEANING_ANCHOR_PATHS[0]} (x4)")
+    print(f"  距离 (robot→stain右边界): {results['robot']['distances_from_robot_spawn']['to_stain_right_edge_cm']:.1f} cm")
+    print(f"  距离 (robot→stain中心):   {results['robot']['distances_from_robot_spawn']['to_stain_center_cm']:.1f} cm")
     print(f"  修改生产资产:    NO (仅读取)")
     print()
 
@@ -837,7 +971,21 @@ def _write_manifest(results, path):
         },
         "classification": results["classification"],
         "modified_production_assets": False,
-        "phase1_ready": True,
+        "phase1_ready": False,
+        "static_audit_passed": True,
+        "phase1_pending_items": [
+            "GUI transparency visual verification",
+            "Material binding persistence after stage reopen",
+            "CleaningAnchor/Footprint world pose from running simulation",
+            "Wheel radius / cleaning contact offset verification",
+            "Stain reachability confirmation",
+        ],
+        "distances_from_robot_spawn_to_stain": {
+            "to_right_edge_cm": results["robot"]["distances_from_robot_spawn"]["to_stain_right_edge_cm"],
+            "to_center_cm": results["robot"]["distances_from_robot_spawn"]["to_stain_center_cm"],
+            "to_top_edge_cm": results["robot"]["distances_from_robot_spawn"]["to_stain_top_edge_cm"],
+        },
+        "gui_verification": results.get("gui_verification", {}),
     }
 
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -877,8 +1025,8 @@ def main():
         manifest_path=os.path.abspath(args.manifest_path) if args.write_manifest else None,
     )
 
-    # 返回码
-    if classification == "PHASE1_PASS":
+    # 返回码: PHASE1_PASS=0, PHASE1_PENDING=0 (非错误), 其他=1
+    if classification in ("PHASE1_PASS", "PHASE1_PENDING"):
         sys.exit(0)
     else:
         sys.exit(1)

@@ -86,6 +86,26 @@ coordinate_chain:
   world_to_local: P_local = T_stain^-1 * P_world
   local_to_uv: u = x_local + 0.5, v = y_local + 0.5
   note: 基于实际 Mesh 几何和 primvars:st，非 world XY bbox
-classification: PHASE1_PASS
+classification: PHASE1_PENDING
 modified_production_assets: false
-phase1_ready: true
+phase1_ready: false
+static_audit_passed: true
+phase1_pending_items:
+- GUI transparency visual verification
+- Material binding persistence after stage reopen
+- CleaningAnchor/Footprint world pose from running simulation
+- Wheel radius / cleaning contact offset verification
+- Stain reachability confirmation
+distances_from_robot_spawn_to_stain:
+  to_right_edge_cm: 2.7
+  to_center_cm: 52.7
+  to_top_edge_cm: 19.7
+gui_verification:
+  transparent_background_visible: PENDING
+  rectangular_background_absent: PENDING
+  material_binding_persists_after_reopen: PENDING
+  cleaning_anchor_verified: PENDING
+  cleaning_footprint_path: PENDING
+  cleaning_width: PENDING
+  cleaning_length_or_radius: PENDING
+  stain_reachable: PENDING
