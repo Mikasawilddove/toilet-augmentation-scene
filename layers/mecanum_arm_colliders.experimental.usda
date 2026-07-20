@@ -1,0 +1,384 @@
+#usda 1.0
+(
+    defaultPrim = "mecanum730_xms5_gripper"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = """Arm Collider Patch v3 — Full coverage for body + all arm links.
+    All colliders: PhysicsCollisionAPI only, NO RigidBodyAPI/MassAPI.
+    Link-local coordinates, meter units.
+    """
+    customLayerData = {
+        string status = "experimental"
+        string version = "v3-full-coverage"
+    }
+)
+
+over "mecanum730_xms5_gripper"
+{
+    # =====================================================================
+    # base_link — body boxes matching visual bbox [0.585, 0.447, 1.103]
+    # =====================================================================
+    over "base_link"
+    {
+        over "collisions"
+        {
+            def Cube "body_lower_box" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                token visibility = "invisible"
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (0.0, 0.0, 0.20)
+                float3 xformOp:scale = (0.60, 0.46, 0.40)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "body_mid_box" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                token visibility = "invisible"
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (0.0, 0.0, 0.55)
+                float3 xformOp:scale = (0.52, 0.42, 0.40)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "body_upper_box" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                token visibility = "invisible"
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (0.0, 0.0, 0.90)
+                float3 xformOp:scale = (0.35, 0.38, 0.30)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+    }
+
+    # =====================================================================
+    # XMS5_R800_W4G3B4C_base — arm base [0.252, 0.185, 0.115]
+    # =====================================================================
+    over "XMS5_R800_W4G3B4C_base"
+    {
+        over "collisions"
+        {
+            def Cube "arm_base_body" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                token visibility = "invisible"
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (-0.046, 0.013, 0.052)
+                float3 xformOp:scale = (0.26, 0.20, 0.12)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "arm_base_mount" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                token visibility = "invisible"
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (-0.046, 0.013, 0.010)
+                float3 xformOp:scale = (0.19, 0.14, 0.04)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+    }
+
+    # =====================================================================
+    # XMS5_R800_W4G3B4C_link1 — shoulder link [0.133, 0.133, 0.432]
+    # =====================================================================
+    over "XMS5_R800_W4G3B4C_link1"
+    {
+        over "collisions"
+        {
+            def Capsule "link1_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                token visibility = "invisible"
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "boundingCapsule"
+                double height = 0.30
+                double radius = 0.070
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0.0, 0.001, -0.088)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cube "link1_upper_joint" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                token visibility = "invisible"
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (0.0, 0.001, 0.045)
+                float3 xformOp:scale = (0.085, 0.085, 0.055)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "link1_lower_joint" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                token visibility = "invisible"
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (0.0, 0.001, -0.220)
+                float3 xformOp:scale = (0.095, 0.085, 0.050)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+    }
+
+    # =====================================================================
+    # XMS5_R800_W4G3B4C_link2 — [0.205, 0.113, 0.534]
+    # =====================================================================
+    over "XMS5_R800_W4G3B4C_link2"
+    {
+        over "collisions"
+        {
+            def Capsule "link2_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                token visibility = "invisible"
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "boundingCapsule"
+                double height = 0.50
+                double radius = 0.065
+                uniform token axis = "X"
+                double3 xformOp:translate = (0.15, 0.0, -0.095)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    # =====================================================================
+    # XMS5_R800_W4G3B4C_link3 — [0.151, 0.104, 0.259]
+    # =====================================================================
+    over "XMS5_R800_W4G3B4C_link3"
+    {
+        over "collisions"
+        {
+            def Capsule "link3_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                token visibility = "invisible"
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "boundingCapsule"
+                double height = 0.25
+                double radius = 0.060
+                uniform token axis = "X"
+                double3 xformOp:translate = (-0.02, 0.07, 0.0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    # =====================================================================
+    # XMS5_R800_W4G3B4C_link4 — [0.09, 0.147, 0.25]
+    # =====================================================================
+    over "XMS5_R800_W4G3B4C_link4"
+    {
+        over "collisions"
+        {
+            def Capsule "link4_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                token visibility = "invisible"
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "boundingCapsule"
+                double height = 0.23
+                double radius = 0.055
+                uniform token axis = "Y"
+                double3 xformOp:translate = (0.0, 0.07, 0.005)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    # =====================================================================
+    # XMS5_R800_W4G3B4C_link5 — [0.092, 0.117, 0.161]
+    # =====================================================================
+    over "XMS5_R800_W4G3B4C_link5"
+    {
+        over "collisions"
+        {
+            def Capsule "link5_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                token visibility = "invisible"
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "boundingCapsule"
+                double height = 0.15
+                double radius = 0.055
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0.0, 0.0, 0.0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    # =====================================================================
+    # link6 — [0.09, 0.089, 0.035]
+    # =====================================================================
+    over "link6"
+    {
+        over "collisions"
+        {
+            def Capsule "link6_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                token visibility = "invisible"
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "boundingCapsule"
+                double height = 0.040
+                double radius = 0.048
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0.0, 0.0, 0.0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    # =====================================================================
+    # tool_link — gripper/palm [0.134, 0.1, 0.664] — long thin arm
+    # Add colliders along the full 0.66m length to prevent tunneling
+    # =====================================================================
+    over "tool_link"
+    {
+        over "collisions"
+        {
+            # Long Capsule covering the main shaft
+            def Capsule "tool_shaft_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                token visibility = "invisible"
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "boundingCapsule"
+                double height = 0.60
+                double radius = 0.040
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0.0, 0.0, 0.30)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            # Mid-shaft Box
+            def Cube "tool_shaft_mid" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                token visibility = "invisible"
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (0.0, 0.0, 0.15)
+                float3 xformOp:scale = (0.08, 0.05, 0.20)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            # Palm Box
+            def Cube "tool_palm_box" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                token visibility = "invisible"
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (0.0, 0.0, 0.50)
+                float3 xformOp:scale = (0.10, 0.07, 0.06)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            # Mount plate
+            def Cube "tool_mount_plate" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                token visibility = "invisible"
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (0.0, 0.0, 0.02)
+                float3 xformOp:scale = (0.10, 0.10, 0.02)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            # Left finger Capsule
+            def Capsule "tool_finger_left" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                token visibility = "invisible"
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "boundingCapsule"
+                double height = 0.10
+                double radius = 0.015
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0.0, 0.04, 0.62)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            # Right finger Capsule
+            def Capsule "tool_finger_right" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                token visibility = "invisible"
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "boundingCapsule"
+                double height = 0.10
+                double radius = 0.015
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0.0, -0.04, 0.62)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    # =====================================================================
+    # tool_tip_link — [0.01, 0.01, 0.02]
+    # =====================================================================
+    over "tool_tip_link"
+    {
+        over "collisions"
+        {
+            def Capsule "tool_tip_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                token visibility = "invisible"
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "boundingCapsule"
+                double height = 0.020
+                double radius = 0.008
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0.0, 0.0, 0.0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+}

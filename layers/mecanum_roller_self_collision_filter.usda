@@ -1,0 +1,267 @@
+#usda 1.0
+(
+    defaultPrim = "mecanum730_xms5_gripper"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = """Selective roller self-collision filter.
+    Filters same-wheel roller↔roller pairs (84 pairs).
+    Keeps enabledSelfCollisions=true globally.
+    NOT filtering: roller↔ground, roller↔hub, cross-wheel, arm/gripper.
+    """
+)
+
+over "mecanum730_xms5_gripper"
+{
+    over "wheel_fl_roller_1_link" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [
+            </mecanum730_xms5_gripper/wheel_fl_roller_2_link>,
+            </mecanum730_xms5_gripper/wheel_fl_roller_3_link>,
+            </mecanum730_xms5_gripper/wheel_fl_roller_4_link>,
+            </mecanum730_xms5_gripper/wheel_fl_roller_5_link>,
+            </mecanum730_xms5_gripper/wheel_fl_roller_6_link>,
+            </mecanum730_xms5_gripper/wheel_fl_roller_7_link>
+        ]
+    }
+    over "wheel_fl_roller_2_link" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [
+            </mecanum730_xms5_gripper/wheel_fl_roller_3_link>,
+            </mecanum730_xms5_gripper/wheel_fl_roller_4_link>,
+            </mecanum730_xms5_gripper/wheel_fl_roller_5_link>,
+            </mecanum730_xms5_gripper/wheel_fl_roller_6_link>,
+            </mecanum730_xms5_gripper/wheel_fl_roller_7_link>
+        ]
+    }
+    over "wheel_fl_roller_3_link" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [
+            </mecanum730_xms5_gripper/wheel_fl_roller_4_link>,
+            </mecanum730_xms5_gripper/wheel_fl_roller_5_link>,
+            </mecanum730_xms5_gripper/wheel_fl_roller_6_link>,
+            </mecanum730_xms5_gripper/wheel_fl_roller_7_link>
+        ]
+    }
+    over "wheel_fl_roller_4_link" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [
+            </mecanum730_xms5_gripper/wheel_fl_roller_5_link>,
+            </mecanum730_xms5_gripper/wheel_fl_roller_6_link>,
+            </mecanum730_xms5_gripper/wheel_fl_roller_7_link>
+        ]
+    }
+    over "wheel_fl_roller_5_link" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [
+            </mecanum730_xms5_gripper/wheel_fl_roller_6_link>,
+            </mecanum730_xms5_gripper/wheel_fl_roller_7_link>
+        ]
+    }
+    over "wheel_fl_roller_6_link" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [
+            </mecanum730_xms5_gripper/wheel_fl_roller_7_link>
+        ]
+    }
+    over "wheel_fr_roller_1_link" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [
+            </mecanum730_xms5_gripper/wheel_fr_roller_2_link>,
+            </mecanum730_xms5_gripper/wheel_fr_roller_3_link>,
+            </mecanum730_xms5_gripper/wheel_fr_roller_4_link>,
+            </mecanum730_xms5_gripper/wheel_fr_roller_5_link>,
+            </mecanum730_xms5_gripper/wheel_fr_roller_6_link>,
+            </mecanum730_xms5_gripper/wheel_fr_roller_7_link>
+        ]
+    }
+    over "wheel_fr_roller_2_link" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [
+            </mecanum730_xms5_gripper/wheel_fr_roller_3_link>,
+            </mecanum730_xms5_gripper/wheel_fr_roller_4_link>,
+            </mecanum730_xms5_gripper/wheel_fr_roller_5_link>,
+            </mecanum730_xms5_gripper/wheel_fr_roller_6_link>,
+            </mecanum730_xms5_gripper/wheel_fr_roller_7_link>
+        ]
+    }
+    over "wheel_fr_roller_3_link" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [
+            </mecanum730_xms5_gripper/wheel_fr_roller_4_link>,
+            </mecanum730_xms5_gripper/wheel_fr_roller_5_link>,
+            </mecanum730_xms5_gripper/wheel_fr_roller_6_link>,
+            </mecanum730_xms5_gripper/wheel_fr_roller_7_link>
+        ]
+    }
+    over "wheel_fr_roller_4_link" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [
+            </mecanum730_xms5_gripper/wheel_fr_roller_5_link>,
+            </mecanum730_xms5_gripper/wheel_fr_roller_6_link>,
+            </mecanum730_xms5_gripper/wheel_fr_roller_7_link>
+        ]
+    }
+    over "wheel_fr_roller_5_link" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [
+            </mecanum730_xms5_gripper/wheel_fr_roller_6_link>,
+            </mecanum730_xms5_gripper/wheel_fr_roller_7_link>
+        ]
+    }
+    over "wheel_fr_roller_6_link" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [
+            </mecanum730_xms5_gripper/wheel_fr_roller_7_link>
+        ]
+    }
+    over "wheel_rl_roller_1_link" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [
+            </mecanum730_xms5_gripper/wheel_rl_roller_2_link>,
+            </mecanum730_xms5_gripper/wheel_rl_roller_3_link>,
+            </mecanum730_xms5_gripper/wheel_rl_roller_4_link>,
+            </mecanum730_xms5_gripper/wheel_rl_roller_5_link>,
+            </mecanum730_xms5_gripper/wheel_rl_roller_6_link>,
+            </mecanum730_xms5_gripper/wheel_rl_roller_7_link>
+        ]
+    }
+    over "wheel_rl_roller_2_link" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [
+            </mecanum730_xms5_gripper/wheel_rl_roller_3_link>,
+            </mecanum730_xms5_gripper/wheel_rl_roller_4_link>,
+            </mecanum730_xms5_gripper/wheel_rl_roller_5_link>,
+            </mecanum730_xms5_gripper/wheel_rl_roller_6_link>,
+            </mecanum730_xms5_gripper/wheel_rl_roller_7_link>
+        ]
+    }
+    over "wheel_rl_roller_3_link" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [
+            </mecanum730_xms5_gripper/wheel_rl_roller_4_link>,
+            </mecanum730_xms5_gripper/wheel_rl_roller_5_link>,
+            </mecanum730_xms5_gripper/wheel_rl_roller_6_link>,
+            </mecanum730_xms5_gripper/wheel_rl_roller_7_link>
+        ]
+    }
+    over "wheel_rl_roller_4_link" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [
+            </mecanum730_xms5_gripper/wheel_rl_roller_5_link>,
+            </mecanum730_xms5_gripper/wheel_rl_roller_6_link>,
+            </mecanum730_xms5_gripper/wheel_rl_roller_7_link>
+        ]
+    }
+    over "wheel_rl_roller_5_link" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [
+            </mecanum730_xms5_gripper/wheel_rl_roller_6_link>,
+            </mecanum730_xms5_gripper/wheel_rl_roller_7_link>
+        ]
+    }
+    over "wheel_rl_roller_6_link" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [
+            </mecanum730_xms5_gripper/wheel_rl_roller_7_link>
+        ]
+    }
+    over "wheel_rr_roller_1_link" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [
+            </mecanum730_xms5_gripper/wheel_rr_roller_2_link>,
+            </mecanum730_xms5_gripper/wheel_rr_roller_3_link>,
+            </mecanum730_xms5_gripper/wheel_rr_roller_4_link>,
+            </mecanum730_xms5_gripper/wheel_rr_roller_5_link>,
+            </mecanum730_xms5_gripper/wheel_rr_roller_6_link>,
+            </mecanum730_xms5_gripper/wheel_rr_roller_7_link>
+        ]
+    }
+    over "wheel_rr_roller_2_link" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [
+            </mecanum730_xms5_gripper/wheel_rr_roller_3_link>,
+            </mecanum730_xms5_gripper/wheel_rr_roller_4_link>,
+            </mecanum730_xms5_gripper/wheel_rr_roller_5_link>,
+            </mecanum730_xms5_gripper/wheel_rr_roller_6_link>,
+            </mecanum730_xms5_gripper/wheel_rr_roller_7_link>
+        ]
+    }
+    over "wheel_rr_roller_3_link" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [
+            </mecanum730_xms5_gripper/wheel_rr_roller_4_link>,
+            </mecanum730_xms5_gripper/wheel_rr_roller_5_link>,
+            </mecanum730_xms5_gripper/wheel_rr_roller_6_link>,
+            </mecanum730_xms5_gripper/wheel_rr_roller_7_link>
+        ]
+    }
+    over "wheel_rr_roller_4_link" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [
+            </mecanum730_xms5_gripper/wheel_rr_roller_5_link>,
+            </mecanum730_xms5_gripper/wheel_rr_roller_6_link>,
+            </mecanum730_xms5_gripper/wheel_rr_roller_7_link>
+        ]
+    }
+    over "wheel_rr_roller_5_link" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [
+            </mecanum730_xms5_gripper/wheel_rr_roller_6_link>,
+            </mecanum730_xms5_gripper/wheel_rr_roller_7_link>
+        ]
+    }
+    over "wheel_rr_roller_6_link" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [
+            </mecanum730_xms5_gripper/wheel_rr_roller_7_link>
+        ]
+    }
+}

@@ -1,0 +1,388 @@
+#usda 1.0
+(
+    defaultPrim = "mecanum730_xms5_gripper"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = "Roller Capsule Friction — staticFriction=0.8, dynamicFriction=0.6. Material defined inside robot root prim for correct reference scoping."
+)
+
+over "mecanum730_xms5_gripper"
+{
+    def Scope "PhysicsMaterials"
+    {
+        def Material "RollerFriction" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+        )
+        {
+            float physics:staticFriction = 4.0
+            float physics:dynamicFriction = 3.0
+            float physics:restitution = 0.0
+            token physxMaterial:frictionCombineMode = "multiply"
+            token physxMaterial:restitutionCombineMode = "minimum"
+        }
+    }
+
+    over "wheel_fl_roller_1_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_fl_roller_2_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_fl_roller_3_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_fl_roller_4_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_fl_roller_5_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_fl_roller_6_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_fl_roller_7_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_fr_roller_1_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_fr_roller_2_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_fr_roller_3_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_fr_roller_4_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_fr_roller_5_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_fr_roller_6_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_fr_roller_7_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_rl_roller_1_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_rl_roller_2_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_rl_roller_3_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_rl_roller_4_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_rl_roller_5_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_rl_roller_6_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_rl_roller_7_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_rr_roller_1_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_rr_roller_2_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_rr_roller_3_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_rr_roller_4_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_rr_roller_5_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_rr_roller_6_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+
+    over "wheel_rr_roller_7_link"
+    {
+        over "collisions"
+        {
+            over "contact_capsule" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </mecanum730_xms5_gripper/PhysicsMaterials/RollerFriction>
+            }
+        }
+    }
+}

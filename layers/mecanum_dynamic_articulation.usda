@@ -1,0 +1,48 @@
+#usda 1.0
+(
+    defaultPrim = "mecanum730_xms5_gripper"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = """Dynamic articulation layer — ensures non-kinematic root and effort-control drive.
+
+    - base_footprint: kinematicEnabled=false, rigidBodyEnabled=true
+    - wheel joints: stiffness=0, damping=0 (pure effort/torque control)
+    """
+)
+
+over "mecanum730_xms5_gripper"
+{
+    over "base_footprint"
+    {
+        bool physics:kinematicEnabled = false
+        bool physics:rigidBodyEnabled = true
+    }
+
+    over "joints"
+    {
+        over "wheel_fl_joint"
+        {
+            float drive:angular:physics:stiffness = 0.0
+            float drive:angular:physics:damping = 0.0
+            float drive:angular:physics:maxForce = 500.0
+        }
+        over "wheel_fr_joint"
+        {
+            float drive:angular:physics:stiffness = 0.0
+            float drive:angular:physics:damping = 0.0
+            float drive:angular:physics:maxForce = 500.0
+        }
+        over "wheel_rl_joint"
+        {
+            float drive:angular:physics:stiffness = 0.0
+            float drive:angular:physics:damping = 0.0
+            float drive:angular:physics:maxForce = 500.0
+        }
+        over "wheel_rr_joint"
+        {
+            float drive:angular:physics:stiffness = 0.0
+            float drive:angular:physics:damping = 0.0
+            float drive:angular:physics:maxForce = 500.0
+        }
+    }
+}

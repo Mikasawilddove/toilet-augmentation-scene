@@ -1,0 +1,19 @@
+#usda 1.0
+(
+    defaultPrim = "mecanum730_xms5_gripper"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = """Production physx_wheels + Arm Collider Patch.
+
+Non-destructive wrapper that adds arm base/link1 primitive colliders
+to the production physx_wheels robot.
+
+Sublayer order (weak→strong):
+  1. Production physx_wheels base robot (binary USDC)
+  2. Arm base/link1 collider patch (experimental)
+"""
+    subLayers = [
+        @../../../isaacsim/arena4_ws_senior_repro/src/arena/arena-isaac/ros2isaacsim/ros2isaacsim/assets/robots/physx_wheels/mecanum730_xms5_gripper.usd@,
+        @./layers/mecanum_arm_colliders.experimental.usda@,
+    ]
+)

@@ -1,0 +1,569 @@
+#usda 1.0
+(
+    defaultPrim = "mecanum730_xms5_gripper"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+over "mecanum730_xms5_gripper"
+{
+
+    over "wheel_fl_roller_1_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fl_roller_2_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fl_roller_3_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fl_roller_4_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fl_roller_5_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fl_roller_6_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fl_roller_7_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fr_roller_1_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fr_roller_2_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fr_roller_3_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fr_roller_4_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fr_roller_5_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fr_roller_6_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fr_roller_7_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rl_roller_1_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rl_roller_2_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rl_roller_3_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rl_roller_4_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rl_roller_5_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rl_roller_6_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rl_roller_7_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rr_roller_1_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rr_roller_2_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rr_roller_3_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rr_roller_4_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rr_roller_5_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rr_roller_6_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rr_roller_7_link"
+    {
+        over "collisions"
+        {
+            def Capsule "contact_capsule" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token physics:approximation = "none"
+                bool physics:collisionEnabled = true
+                double height = 0.020
+                double radius = 0.009
+                token purpose = "guide"
+                uniform token axis = "Z"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+}

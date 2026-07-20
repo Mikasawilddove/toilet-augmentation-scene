@@ -1,0 +1,21 @@
+#usda 1.0
+(
+    defaultPrim = "mecanum730_xms5_gripper"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = "Ablation Test B — disable navigation_support_box, keep all Capsules."
+)
+
+over "mecanum730_xms5_gripper"
+{
+    over "base_footprint"
+    {
+        over "collisions"
+        {
+            over "navigation_support_box"
+            {
+                bool physics:collisionEnabled = false
+            }
+        }
+    }
+}

@@ -1,0 +1,42 @@
+#usda 1.0
+(
+    defaultPrim = "mecanum730_xms5_gripper"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = """Force-Model Experimental Variant — Batch 4A.
+
+Non-destructive overlay on the production physx_wheels robot.
+Only minimal overrides for dynamic base force-model experimentation:
+  1. base_footprint kinematicEnabled=false (dynamic rigid body)
+  2. Articulation fixed_base=false
+  3. Self-collisions disabled
+  4. Navigation support box collision enabled (static stability)
+
+This variant does NOT load:
+  - Contact variant (no roller Capsule/barrel colliders)
+  - Diagnostic filter layers
+  - Friction/restOffset scan layers
+  - Batch 3 experimental layers
+
+Production assets are NOT modified.
+"""
+    subLayers = [
+        @../../../../isaacsim/arena4_ws_senior_repro/src/arena/arena-isaac/ros2isaacsim/ros2isaacsim/assets/robots/physx_wheels/mecanum730_xms5_gripper.usd@,
+    ]
+)
+
+over "mecanum730_xms5_gripper"
+{
+    # Make base_footprint a dynamic rigid body (not kinematic)
+    over "base_footprint"
+    {
+        bool physics:kinematicEnabled = false
+        bool physics:rigidBodyEnabled = true
+    }
+
+    # Articulation: not fixed to world
+    over "base_link"
+    {
+        bool physics:kinematicEnabled = false
+    }
+}

@@ -1,0 +1,888 @@
+#usda 1.0
+(
+    defaultPrim = "mecanum730_xms5_gripper"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+# Batch 3AI — Barrel Convex Hull Roller Colliders
+# Replaces 28 Capsule colliders with barrel-shaped convex mesh colliders.
+# Each barrel collider:
+#   - Shares the same parent ("collisions") as the original Capsule
+#   - References ./mecanum_barrel_roller_mesh.usda</BarrelRoller>
+#   - Uses convexHull approximation
+#   - RigidBodyAPI = false (inherits from nearest roller link)
+#   - Copies Capsule local xform (translate=(0,0,0), axis=Z)
+
+over "mecanum730_xms5_gripper"
+{
+
+    over "wheel_fl_roller_1_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fl_roller_2_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fl_roller_3_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fl_roller_4_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fl_roller_5_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fl_roller_6_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fl_roller_7_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fr_roller_1_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fr_roller_2_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fr_roller_3_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fr_roller_4_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fr_roller_5_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fr_roller_6_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_fr_roller_7_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rl_roller_1_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rl_roller_2_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rl_roller_3_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rl_roller_4_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rl_roller_5_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rl_roller_6_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rl_roller_7_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rr_roller_1_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rr_roller_2_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rr_roller_3_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rr_roller_4_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rr_roller_5_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rr_roller_6_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "wheel_rr_roller_7_link"
+    {
+        over "collisions"
+        {
+            # Disable original Capsule collider
+            over "contact_capsule"
+            {
+                bool physics:collisionEnabled = false
+            }
+
+            # Add barrel convex mesh collider
+            def Mesh "barrel_collider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                prepend references = @./mecanum_barrel_roller_mesh.usda@</BarrelRoller>
+            )
+            {
+                bool physics:collisionEnabled = true
+                uniform token physics:approximation = "convexHull"
+                float physics:staticFriction = 0.5
+                float physics:dynamicFriction = 0.5
+                uniform token physics:frictionCombineMode = "average"
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+                token purpose = "guide"
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+}

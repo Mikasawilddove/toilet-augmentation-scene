@@ -1,0 +1,515 @@
+#usda 1.0
+(
+    defaultPrim = "mecanum730_xms5_gripper"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = """Collider-level Capsule filter: 84 same-wheel Capsule pairs"""
+)
+
+over "mecanum730_xms5_gripper"
+{
+    over "wheel_fl_roller_1_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fl_roller_2_link/collisions/contact_capsule>]
+    }
+    over "wheel_fl_roller_1_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fl_roller_3_link/collisions/contact_capsule>]
+    }
+    over "wheel_fl_roller_1_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fl_roller_4_link/collisions/contact_capsule>]
+    }
+    over "wheel_fl_roller_1_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fl_roller_5_link/collisions/contact_capsule>]
+    }
+    over "wheel_fl_roller_1_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fl_roller_6_link/collisions/contact_capsule>]
+    }
+    over "wheel_fl_roller_1_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fl_roller_7_link/collisions/contact_capsule>]
+    }
+    over "wheel_fl_roller_2_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fl_roller_3_link/collisions/contact_capsule>]
+    }
+    over "wheel_fl_roller_2_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fl_roller_4_link/collisions/contact_capsule>]
+    }
+    over "wheel_fl_roller_2_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fl_roller_5_link/collisions/contact_capsule>]
+    }
+    over "wheel_fl_roller_2_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fl_roller_6_link/collisions/contact_capsule>]
+    }
+    over "wheel_fl_roller_2_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fl_roller_7_link/collisions/contact_capsule>]
+    }
+    over "wheel_fl_roller_3_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fl_roller_4_link/collisions/contact_capsule>]
+    }
+    over "wheel_fl_roller_3_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fl_roller_5_link/collisions/contact_capsule>]
+    }
+    over "wheel_fl_roller_3_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fl_roller_6_link/collisions/contact_capsule>]
+    }
+    over "wheel_fl_roller_3_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fl_roller_7_link/collisions/contact_capsule>]
+    }
+    over "wheel_fl_roller_4_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fl_roller_5_link/collisions/contact_capsule>]
+    }
+    over "wheel_fl_roller_4_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fl_roller_6_link/collisions/contact_capsule>]
+    }
+    over "wheel_fl_roller_4_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fl_roller_7_link/collisions/contact_capsule>]
+    }
+    over "wheel_fl_roller_5_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fl_roller_6_link/collisions/contact_capsule>]
+    }
+    over "wheel_fl_roller_5_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fl_roller_7_link/collisions/contact_capsule>]
+    }
+    over "wheel_fl_roller_6_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fl_roller_7_link/collisions/contact_capsule>]
+    }
+    over "wheel_fr_roller_1_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fr_roller_2_link/collisions/contact_capsule>]
+    }
+    over "wheel_fr_roller_1_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fr_roller_3_link/collisions/contact_capsule>]
+    }
+    over "wheel_fr_roller_1_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fr_roller_4_link/collisions/contact_capsule>]
+    }
+    over "wheel_fr_roller_1_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fr_roller_5_link/collisions/contact_capsule>]
+    }
+    over "wheel_fr_roller_1_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fr_roller_6_link/collisions/contact_capsule>]
+    }
+    over "wheel_fr_roller_1_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fr_roller_7_link/collisions/contact_capsule>]
+    }
+    over "wheel_fr_roller_2_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fr_roller_3_link/collisions/contact_capsule>]
+    }
+    over "wheel_fr_roller_2_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fr_roller_4_link/collisions/contact_capsule>]
+    }
+    over "wheel_fr_roller_2_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fr_roller_5_link/collisions/contact_capsule>]
+    }
+    over "wheel_fr_roller_2_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fr_roller_6_link/collisions/contact_capsule>]
+    }
+    over "wheel_fr_roller_2_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fr_roller_7_link/collisions/contact_capsule>]
+    }
+    over "wheel_fr_roller_3_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fr_roller_4_link/collisions/contact_capsule>]
+    }
+    over "wheel_fr_roller_3_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fr_roller_5_link/collisions/contact_capsule>]
+    }
+    over "wheel_fr_roller_3_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fr_roller_6_link/collisions/contact_capsule>]
+    }
+    over "wheel_fr_roller_3_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fr_roller_7_link/collisions/contact_capsule>]
+    }
+    over "wheel_fr_roller_4_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fr_roller_5_link/collisions/contact_capsule>]
+    }
+    over "wheel_fr_roller_4_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fr_roller_6_link/collisions/contact_capsule>]
+    }
+    over "wheel_fr_roller_4_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fr_roller_7_link/collisions/contact_capsule>]
+    }
+    over "wheel_fr_roller_5_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fr_roller_6_link/collisions/contact_capsule>]
+    }
+    over "wheel_fr_roller_5_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fr_roller_7_link/collisions/contact_capsule>]
+    }
+    over "wheel_fr_roller_6_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_fr_roller_7_link/collisions/contact_capsule>]
+    }
+    over "wheel_rl_roller_1_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rl_roller_2_link/collisions/contact_capsule>]
+    }
+    over "wheel_rl_roller_1_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rl_roller_3_link/collisions/contact_capsule>]
+    }
+    over "wheel_rl_roller_1_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rl_roller_4_link/collisions/contact_capsule>]
+    }
+    over "wheel_rl_roller_1_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rl_roller_5_link/collisions/contact_capsule>]
+    }
+    over "wheel_rl_roller_1_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rl_roller_6_link/collisions/contact_capsule>]
+    }
+    over "wheel_rl_roller_1_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rl_roller_7_link/collisions/contact_capsule>]
+    }
+    over "wheel_rl_roller_2_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rl_roller_3_link/collisions/contact_capsule>]
+    }
+    over "wheel_rl_roller_2_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rl_roller_4_link/collisions/contact_capsule>]
+    }
+    over "wheel_rl_roller_2_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rl_roller_5_link/collisions/contact_capsule>]
+    }
+    over "wheel_rl_roller_2_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rl_roller_6_link/collisions/contact_capsule>]
+    }
+    over "wheel_rl_roller_2_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rl_roller_7_link/collisions/contact_capsule>]
+    }
+    over "wheel_rl_roller_3_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rl_roller_4_link/collisions/contact_capsule>]
+    }
+    over "wheel_rl_roller_3_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rl_roller_5_link/collisions/contact_capsule>]
+    }
+    over "wheel_rl_roller_3_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rl_roller_6_link/collisions/contact_capsule>]
+    }
+    over "wheel_rl_roller_3_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rl_roller_7_link/collisions/contact_capsule>]
+    }
+    over "wheel_rl_roller_4_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rl_roller_5_link/collisions/contact_capsule>]
+    }
+    over "wheel_rl_roller_4_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rl_roller_6_link/collisions/contact_capsule>]
+    }
+    over "wheel_rl_roller_4_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rl_roller_7_link/collisions/contact_capsule>]
+    }
+    over "wheel_rl_roller_5_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rl_roller_6_link/collisions/contact_capsule>]
+    }
+    over "wheel_rl_roller_5_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rl_roller_7_link/collisions/contact_capsule>]
+    }
+    over "wheel_rl_roller_6_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rl_roller_7_link/collisions/contact_capsule>]
+    }
+    over "wheel_rr_roller_1_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rr_roller_2_link/collisions/contact_capsule>]
+    }
+    over "wheel_rr_roller_1_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rr_roller_3_link/collisions/contact_capsule>]
+    }
+    over "wheel_rr_roller_1_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rr_roller_4_link/collisions/contact_capsule>]
+    }
+    over "wheel_rr_roller_1_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rr_roller_5_link/collisions/contact_capsule>]
+    }
+    over "wheel_rr_roller_1_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rr_roller_6_link/collisions/contact_capsule>]
+    }
+    over "wheel_rr_roller_1_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rr_roller_7_link/collisions/contact_capsule>]
+    }
+    over "wheel_rr_roller_2_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rr_roller_3_link/collisions/contact_capsule>]
+    }
+    over "wheel_rr_roller_2_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rr_roller_4_link/collisions/contact_capsule>]
+    }
+    over "wheel_rr_roller_2_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rr_roller_5_link/collisions/contact_capsule>]
+    }
+    over "wheel_rr_roller_2_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rr_roller_6_link/collisions/contact_capsule>]
+    }
+    over "wheel_rr_roller_2_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rr_roller_7_link/collisions/contact_capsule>]
+    }
+    over "wheel_rr_roller_3_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rr_roller_4_link/collisions/contact_capsule>]
+    }
+    over "wheel_rr_roller_3_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rr_roller_5_link/collisions/contact_capsule>]
+    }
+    over "wheel_rr_roller_3_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rr_roller_6_link/collisions/contact_capsule>]
+    }
+    over "wheel_rr_roller_3_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rr_roller_7_link/collisions/contact_capsule>]
+    }
+    over "wheel_rr_roller_4_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rr_roller_5_link/collisions/contact_capsule>]
+    }
+    over "wheel_rr_roller_4_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rr_roller_6_link/collisions/contact_capsule>]
+    }
+    over "wheel_rr_roller_4_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rr_roller_7_link/collisions/contact_capsule>]
+    }
+    over "wheel_rr_roller_5_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rr_roller_6_link/collisions/contact_capsule>]
+    }
+    over "wheel_rr_roller_5_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rr_roller_7_link/collisions/contact_capsule>]
+    }
+    over "wheel_rr_roller_6_link/collisions/contact_capsule" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        rel physics:filteredPairs = [</mecanum730_xms5_gripper/wheel_rr_roller_7_link/collisions/contact_capsule>]
+    }
+}

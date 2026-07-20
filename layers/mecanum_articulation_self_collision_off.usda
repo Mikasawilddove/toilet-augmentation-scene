@@ -1,0 +1,19 @@
+#usda 1.0
+(
+    defaultPrim = "mecanum730_xms5_gripper"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = """Disable articulation self-collision for capsule contact variant.
+    This variant has only 28 roller Capsules + 1 navbox cube. No arm/gripper
+    self-collision functionality is needed. Capsule-ground and Capsule-obstacle
+    collisions remain fully active.
+    """
+)
+
+over "mecanum730_xms5_gripper"
+{
+    over "base_footprint"
+    {
+        bool physxArticulation:enabledSelfCollisions = false
+    }
+}
