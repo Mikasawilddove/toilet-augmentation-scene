@@ -1,0 +1,60 @@
+#usda 1.0
+(
+    defaultPrim = "Root"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = """WARM lighting preset — 3200K warm white (tungsten/halogen).
+    All lights at original intensity but with warm color temperature.
+    Simulates incandescent or warm-LED ceiling panels."""
+)
+
+over "Root"
+{
+    over "Lights"
+    {
+        over "RectLight"
+        {
+            float inputs:intensity = 6000
+            float inputs:exposure = 0
+            color3f inputs:color = (1, 0.85, 0.68)
+            bool inputs:enableColorTemperature = 1
+            float inputs:colorTemperature = 3200
+        }
+
+        over "RectLight_01"
+        {
+            float inputs:intensity = 9000
+            float inputs:exposure = 0
+            color3f inputs:color = (1, 0.85, 0.68)
+            bool inputs:enableColorTemperature = 1
+            float inputs:colorTemperature = 3200
+        }
+
+        over "RectLight_02"
+        {
+            float inputs:intensity = 9000
+            float inputs:exposure = 3
+            color3f inputs:color = (1, 0.85, 0.68)
+            bool inputs:enableColorTemperature = 1
+            float inputs:colorTemperature = 3200
+        }
+
+        over "RectLight_03"
+        {
+            float inputs:intensity = 9000
+            float inputs:exposure = 3
+            color3f inputs:color = (1, 0.85, 0.68)
+            bool inputs:enableColorTemperature = 1
+            float inputs:colorTemperature = 3200
+        }
+
+        over "DomeLight"
+        {
+            float inputs:intensity = 1000
+            float inputs:exposure = 0
+            color3f inputs:color = (1, 0.85, 0.68)
+            bool inputs:enableColorTemperature = 1
+            float inputs:colorTemperature = 3200
+        }
+    }
+}

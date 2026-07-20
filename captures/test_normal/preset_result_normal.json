@@ -1,0 +1,121 @@
+{
+  "preset": "normal",
+  "timestamp": "2026-07-16T16:09:11.768636",
+  "config": "/home/stardust/isaacsim/toilet_augmentation_work/config/lighting_presets.yaml",
+  "preset_layer": "/home/stardust/isaacsim/toilet_augmentation_work/presets/lighting_normal.usda",
+  "scene": "/home/stardust/isaacsim/scenes/real/shenxinfu/841837/start.usda",
+  "start_usda_sha256_before": "a399284ef1793e26b8c9c3506905bf1816b4bef2cd30e6cd2c8fd41993cfe6d4",
+  "start_usda_sha256_after": "a399284ef1793e26b8c9c3506905bf1816b4bef2cd30e6cd2c8fd41993cfe6d4",
+  "start_usda_unchanged": true,
+  "auto_exposure": false,
+  "renderer": "RTX Real-Time",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "actual_params": {
+    "/Root/Lights/RectLight": {
+      "inputs:intensity": 6000.0,
+      "inputs:exposure": 0.0,
+      "inputs:color": "(1, 1, 1)",
+      "inputs:enableColorTemperature": false,
+      "inputs:colorTemperature": 6500.0
+    },
+    "/Root/Lights/RectLight_01": {
+      "inputs:intensity": 9000.0,
+      "inputs:exposure": 0.0,
+      "inputs:color": "(1, 1, 1)",
+      "inputs:enableColorTemperature": false,
+      "inputs:colorTemperature": 6500.0
+    },
+    "/Root/Lights/RectLight_02": {
+      "inputs:intensity": 9000.0,
+      "inputs:exposure": 3.0,
+      "inputs:color": "(1, 1, 1)",
+      "inputs:enableColorTemperature": false,
+      "inputs:colorTemperature": 6500.0
+    },
+    "/Root/Lights/RectLight_03": {
+      "inputs:intensity": 9000.0,
+      "inputs:exposure": 3.0,
+      "inputs:color": "(1, 1, 1)",
+      "inputs:enableColorTemperature": false,
+      "inputs:colorTemperature": 6500.0
+    },
+    "/Root/Lights/DomeLight": {
+      "inputs:intensity": 1000.0,
+      "inputs:exposure": 0.0,
+      "inputs:color": "(1, 1, 1)",
+      "inputs:enableColorTemperature": false,
+      "inputs:colorTemperature": 6500.0
+    }
+  },
+  "expected_params": {
+    "/Root/Lights/RectLight": {
+      "intensity": 6000,
+      "exposure": 0,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color_temperature": 6500,
+      "enable_color_temperature": false
+    },
+    "/Root/Lights/RectLight_01": {
+      "intensity": 9000,
+      "exposure": 0,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color_temperature": 6500,
+      "enable_color_temperature": false
+    },
+    "/Root/Lights/RectLight_02": {
+      "intensity": 9000,
+      "exposure": 3,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color_temperature": 6500,
+      "enable_color_temperature": false
+    },
+    "/Root/Lights/RectLight_03": {
+      "intensity": 9000,
+      "exposure": 3,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color_temperature": 6500,
+      "enable_color_temperature": false
+    },
+    "/Root/Lights/DomeLight": {
+      "intensity": 1000,
+      "exposure": 0,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "color_temperature": 6500,
+      "enable_color_temperature": false
+    }
+  },
+  "captures": {
+    "entrance": {
+      "error": "Capture failed"
+    },
+    "corridor": {
+      "error": "Capture failed"
+    },
+    "stall": {
+      "error": "Capture failed"
+    }
+  }
+}

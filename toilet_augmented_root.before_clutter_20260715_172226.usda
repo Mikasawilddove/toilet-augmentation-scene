@@ -1,0 +1,103 @@
+#usda 1.0
+(
+    defaultPrim = "Root"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [
+        @../scenes/real/shenxinfu/841837/start.usda@,
+        @./layers/overrides.usda@,
+        @./layers/clutter.usda@,
+        @./layers/surface_physics.usda@,
+        @./layers/visual_dirt.usda@,
+        @./layers/lighting.usda@,
+        @./layers/metadata.usda@
+    ]
+)
+
+# ============================================================================
+# toilet_augmented_root.usda — Non-destructive layered toilet environment
+# ============================================================================
+#
+# Composition (weakest → strongest):
+#   1. Original start.usda (read-only base, never modified)
+#   2. layers/overrides.usda (open-seat variant, glass door material fix)
+#   3. layers/clutter.usda (static and interactive clutter objects)
+#   4. layers/surface_physics.usda (local friction zones, slippery areas)
+#   5. layers/visual_dirt.usda (visual stains, dirt decals)
+#   6. layers/lighting.usda (additional lights, environment map overrides)
+#   7. layers/metadata.usda (version, provenance, authoring info)
+#
+# Usage:
+#   Room spawn:  room = AssetBaseCfg(prim_path="{ENV_REGEX_NS}/room",
+#                spawn=sim_utils.UsdFileCfg(usd_path=TOILET_AUGMENTED_ROOT_USD))
+#   GUI editing: Open this file in Isaac Sim → Layer panel → edit target layer
+#   Isolation:   Each augmentation category can be muted/removed independently
+#
+# Prohibited:
+#   - Do NOT modify ../scenes/real/shenxinfu/841837/start.usda
+#   - Do NOT save robots, sensors, or runtime state into these layers
+#   - Do NOT use absolute paths in asset references
+
+over "Root"
+{
+    # ------------------------------------------------------------------
+    # Augmentation namespace — all custom content lives here
+    # ------------------------------------------------------------------
+    over "Augmentation" (
+        doc = """Root scope for all augmentation content.
+Mute this scope to return to the pristine original scene."""
+    )
+    {
+        over "Clutter" (
+            doc = """Static and interactive clutter objects.
+Each object MUST have PhysicsCollisionAPI for robot collision.
+Examples: bins, boxes, cabinets, paper waste, cleaning tools.
+Layer: layers/clutter.usda"""
+        )
+        {
+        }
+
+        over "SurfaceZones" (
+            doc = """Local surface physics override zones.
+Define areas with modified friction/restitution.
+Each zone is a thin box/plane with PhysicsMaterialAPI.
+Must NOT block the robot — use contact-reporting only.
+Layer: layers/surface_physics.usda"""
+        )
+        {
+        }
+
+        over "VisualDirt" (
+            doc = """Visual-only dirt, stains, and wear decals.
+NO PhysicsCollisionAPI — purely cosmetic.
+Must not affect robot navigation or Guard behavior.
+Layer: layers/visual_dirt.usda"""
+        )
+        {
+        }
+
+        over "Lights" (
+            doc = """Additional lighting, environment map overrides.
+Must not delete or override original ceiling lights.
+Layer: layers/lighting.usda"""
+        )
+        {
+        }
+
+        over "Background" (
+            doc = """Background scenery, sky, distant geometry.
+No collision, purely visual.
+Layer: layers/lighting.usda"""
+        )
+        {
+        }
+
+        over "Materials" (
+            doc = """Material overrides for the original scene.
+Use UsdPreviewSurface as fallback for unresolved MDL.
+Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
+        )
+        {
+        }
+    }
+}

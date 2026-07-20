@@ -1,0 +1,62 @@
+#usda 1.0
+(
+    defaultPrim = "Root"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = """HIGH_CONTRAST lighting preset — dramatic lighting for edge-case testing.
+    Spotlights (RectLight_02, RectLight_03) boosted to 2x intensity.
+    Ambient lights (RectLight, RectLight_01) reduced to 50%%.
+    DomeLight reduced to 30%% (300).
+    Creates deep shadows with bright accent pools — tests vision under extreme contrast."""
+)
+
+over "Root"
+{
+    over "Lights"
+    {
+        over "RectLight"
+        {
+            float inputs:intensity = 3000
+            float inputs:exposure = 0
+            color3f inputs:color = (1, 1, 1)
+            bool inputs:enableColorTemperature = 0
+            float inputs:colorTemperature = 6500
+        }
+
+        over "RectLight_01"
+        {
+            float inputs:intensity = 4500
+            float inputs:exposure = 0
+            color3f inputs:color = (1, 1, 1)
+            bool inputs:enableColorTemperature = 0
+            float inputs:colorTemperature = 6500
+        }
+
+        over "RectLight_02"
+        {
+            float inputs:intensity = 18000
+            float inputs:exposure = 3
+            color3f inputs:color = (1, 1, 1)
+            bool inputs:enableColorTemperature = 0
+            float inputs:colorTemperature = 6500
+        }
+
+        over "RectLight_03"
+        {
+            float inputs:intensity = 18000
+            float inputs:exposure = 3
+            color3f inputs:color = (1, 1, 1)
+            bool inputs:enableColorTemperature = 0
+            float inputs:colorTemperature = 6500
+        }
+
+        over "DomeLight"
+        {
+            float inputs:intensity = 300
+            float inputs:exposure = 0
+            color3f inputs:color = (1, 1, 1)
+            bool inputs:enableColorTemperature = 0
+            float inputs:colorTemperature = 6500
+        }
+    }
+}

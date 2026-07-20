@@ -1,0 +1,241 @@
+# Lighting Presets Configuration
+# Generated: 2026-07-16
+# Scene: toilet_augmented_root.usda → start.usda (shenxinfu 841837)
+
+version: 1
+scene: "/home/stardust/isaacsim/scenes/real/shenxinfu/841837/start.usda"
+
+# Scene: start.usda (no remote deps, fast headless load).
+# Preset layer is added as stronger sublayer via anonymous root layer.
+# Cameras created in-script (no dependency on GUI camera prims).
+
+presets_dir: "../presets"
+
+# Fixed cameras (created by user in GUI)
+cameras:
+  entrance:
+    prim: "/Root/Camera_Entrance"
+    resolution: [1920, 1080]
+  corridor:
+    prim: "/Root/Camera_Corridor"
+    resolution: [1920, 1080]
+  stall:
+    prim: "/Root/Camera_Stall"
+    resolution: [1920, 1080]
+
+# Render settings (shared across all presets)
+render:
+  renderer: "RTX Real-Time"
+  auto_exposure: false
+  resolution: [1920, 1080]
+
+presets:
+  normal:
+    layer: "lighting_normal.usda"
+    description: "Original factory values — all lights at default"
+    lights:
+      /Root/Lights/RectLight:
+        intensity: 6000
+        exposure: 0
+        color: [1.0, 1.0, 1.0]
+        color_temperature: 6500
+        enable_color_temperature: false
+      /Root/Lights/RectLight_01:
+        intensity: 9000
+        exposure: 0
+        color: [1.0, 1.0, 1.0]
+        color_temperature: 6500
+        enable_color_temperature: false
+      /Root/Lights/RectLight_02:
+        intensity: 9000
+        exposure: 3
+        color: [1.0, 1.0, 1.0]
+        color_temperature: 6500
+        enable_color_temperature: false
+      /Root/Lights/RectLight_03:
+        intensity: 9000
+        exposure: 3
+        color: [1.0, 1.0, 1.0]
+        color_temperature: 6500
+        enable_color_temperature: false
+      /Root/Lights/DomeLight:
+        intensity: 1000
+        exposure: 0
+        color: [1.0, 1.0, 1.0]
+        color_temperature: 6500
+        enable_color_temperature: false
+
+  dim:
+    layer: "lighting_dim.usda"
+    description: "30% intensity — low-light navigation testing"
+    lights:
+      /Root/Lights/RectLight:
+        intensity: 1800
+        exposure: 0
+        color: [1.0, 1.0, 1.0]
+        color_temperature: 6500
+        enable_color_temperature: false
+      /Root/Lights/RectLight_01:
+        intensity: 2700
+        exposure: 0
+        color: [1.0, 1.0, 1.0]
+        color_temperature: 6500
+        enable_color_temperature: false
+      /Root/Lights/RectLight_02:
+        intensity: 2700
+        exposure: 0
+        color: [1.0, 1.0, 1.0]
+        color_temperature: 6500
+        enable_color_temperature: false
+      /Root/Lights/RectLight_03:
+        intensity: 2700
+        exposure: 0
+        color: [1.0, 1.0, 1.0]
+        color_temperature: 6500
+        enable_color_temperature: false
+      /Root/Lights/DomeLight:
+        intensity: 200
+        exposure: 0
+        color: [1.0, 1.0, 1.0]
+        color_temperature: 6500
+        enable_color_temperature: false
+
+  warm:
+    layer: "lighting_warm.usda"
+    description: "3200K warm white — tungsten/halogen simulation"
+    lights:
+      /Root/Lights/RectLight:
+        intensity: 6000
+        exposure: 0
+        color: [1.0, 0.85, 0.68]
+        color_temperature: 3200
+        enable_color_temperature: true
+      /Root/Lights/RectLight_01:
+        intensity: 9000
+        exposure: 0
+        color: [1.0, 0.85, 0.68]
+        color_temperature: 3200
+        enable_color_temperature: true
+      /Root/Lights/RectLight_02:
+        intensity: 9000
+        exposure: 3
+        color: [1.0, 0.85, 0.68]
+        color_temperature: 3200
+        enable_color_temperature: true
+      /Root/Lights/RectLight_03:
+        intensity: 9000
+        exposure: 3
+        color: [1.0, 0.85, 0.68]
+        color_temperature: 3200
+        enable_color_temperature: true
+      /Root/Lights/DomeLight:
+        intensity: 1000
+        exposure: 0
+        color: [1.0, 0.85, 0.68]
+        color_temperature: 3200
+        enable_color_temperature: true
+
+  cold:
+    layer: "lighting_cold.usda"
+    description: "7500K cool white — daylight LED simulation"
+    lights:
+      /Root/Lights/RectLight:
+        intensity: 6000
+        exposure: 0
+        color: [0.85, 0.90, 1.0]
+        color_temperature: 7500
+        enable_color_temperature: true
+      /Root/Lights/RectLight_01:
+        intensity: 9000
+        exposure: 0
+        color: [0.85, 0.90, 1.0]
+        color_temperature: 7500
+        enable_color_temperature: true
+      /Root/Lights/RectLight_02:
+        intensity: 9000
+        exposure: 3
+        color: [0.85, 0.90, 1.0]
+        color_temperature: 7500
+        enable_color_temperature: true
+      /Root/Lights/RectLight_03:
+        intensity: 9000
+        exposure: 3
+        color: [0.85, 0.90, 1.0]
+        color_temperature: 7500
+        enable_color_temperature: true
+      /Root/Lights/DomeLight:
+        intensity: 1000
+        exposure: 0
+        color: [0.85, 0.90, 1.0]
+        color_temperature: 7500
+        enable_color_temperature: true
+
+  partial_failure:
+    layer: "lighting_partial_failure.usda"
+    description: "RectLight_02 + RectLight_03 OFF — two accent spotlights failed"
+    lights:
+      /Root/Lights/RectLight:
+        intensity: 6000
+        exposure: 0
+        color: [1.0, 1.0, 1.0]
+        color_temperature: 6500
+        enable_color_temperature: false
+      /Root/Lights/RectLight_01:
+        intensity: 9000
+        exposure: 0
+        color: [1.0, 1.0, 1.0]
+        color_temperature: 6500
+        enable_color_temperature: false
+      /Root/Lights/RectLight_02:
+        intensity: 0
+        exposure: 0
+        color: [1.0, 1.0, 1.0]
+        color_temperature: 6500
+        enable_color_temperature: false
+      /Root/Lights/RectLight_03:
+        intensity: 0
+        exposure: 0
+        color: [1.0, 1.0, 1.0]
+        color_temperature: 6500
+        enable_color_temperature: false
+      /Root/Lights/DomeLight:
+        intensity: 1000
+        exposure: 0
+        color: [1.0, 1.0, 1.0]
+        color_temperature: 6500
+        enable_color_temperature: false
+
+  high_contrast:
+    layer: "lighting_high_contrast.usda"
+    description: "Spotlights 2x, ambient 50% — extreme contrast for vision testing"
+    lights:
+      /Root/Lights/RectLight:
+        intensity: 3000
+        exposure: 0
+        color: [1.0, 1.0, 1.0]
+        color_temperature: 6500
+        enable_color_temperature: false
+      /Root/Lights/RectLight_01:
+        intensity: 4500
+        exposure: 0
+        color: [1.0, 1.0, 1.0]
+        color_temperature: 6500
+        enable_color_temperature: false
+      /Root/Lights/RectLight_02:
+        intensity: 18000
+        exposure: 3
+        color: [1.0, 1.0, 1.0]
+        color_temperature: 6500
+        enable_color_temperature: false
+      /Root/Lights/RectLight_03:
+        intensity: 18000
+        exposure: 3
+        color: [1.0, 1.0, 1.0]
+        color_temperature: 6500
+        enable_color_temperature: false
+      /Root/Lights/DomeLight:
+        intensity: 300
+        exposure: 0
+        color: [1.0, 1.0, 1.0]
+        color_temperature: 6500
+        enable_color_temperature: false

@@ -1,0 +1,116 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary authoring_metadata = {
+            string authoring_purpose = """Non-destructive layered augmentation of the ShenXinFu 841837 toilet scene.
+Designed for: clutter placement, surface physics zones, visual dirt, lighting,
+material overrides, mecanum robot navigation with LiDAR + Guard + Nav2."""
+            string coordinate_system = "Z-up, meters"
+            string created_at = "2026-07-15T16:15:00+08:00"
+            string isaac_sim_version = "4.5.0"
+            string[] layers = ["toilet_augmented_root.usda (this file, composition only)", "layers/overrides.usda (open-seat variant, glass door fix)", "layers/clutter.usda (static/interactive objects)", "layers/surface_physics.usda (friction zones)", "layers/visual_dirt.usda (visual stains, dirt)", "layers/lighting.usda (extra lights, background)", "layers/metadata.usda (this file, provenance info)"]
+            double meters_per_unit = 1
+            string prohibitions = """Do NOT: modify original start.usda, flatten scene,
+save robots/sensors, use absolute paths, overwrite existing exports,
+save runtime /isaac_controller or OmniGraph state."""
+            string scene_version = "1.0.0"
+            string source_scene = "../scenes/real/shenxinfu/841837/start.usda"
+            string source_sha256 = "a399284ef1793e26b8c9c3506905bf1816b4bef2cd30e6cd2c8fd41993cfe6d4"
+            string usage = """Open toilet_augmented_root.usda in Isaac Sim 4.5 GUI.
+Use the Layer panel to select the target layer before editing.
+Mute individual layers to isolate augmentation categories."""
+        }
+    }
+    defaultPrim = "Root"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "Root"
+{
+    over "Augmentation_01"
+    {
+        def Xform "eval_camera"
+        {
+            quatd xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Camera "Camera_Entrance"
+            {
+                float2 clippingRange = (0.1, 10000000)
+                float focalLength = 24
+                float focusDistance = 400
+                bool omni:kit:cameraLock = 1
+                custom uniform vector3d omni:kit:centerOfInterest = (0, 0, -400)
+                token visibility = "invisible"
+                quatd xformOp:orient = (0.5598412710307459, 0.4377785140749005, -0.43335974657624887, -0.5541904491349707)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-5.500000081956387, -0.9, 2.0000000298023224)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Camera "Camera_Stall1"
+            {
+                float2 clippingRange = (0.01, 10000000)
+                float focalLength = 24
+                float focusDistance = 400
+                bool omni:kit:cameraLock = 1
+                custom uniform vector3d omni:kit:centerOfInterest = (0, 0, -400)
+                token visibility = "invisible"
+                quatd xformOp:orient = (0.005401293147723468, 0.0028339850113425096, 0.46460754130842463, 0.8854956957098259)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (1.8709563700104304, 1.5982393335604788, 2.7696832700398213)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Camera "Camera_stall2"
+            {
+                float2 clippingRange = (0.1, 10000000)
+                float focalLength = 24
+                float focusDistance = 400
+                bool omni:kit:cameraLock = 1
+                custom uniform vector3d omni:kit:centerOfInterest = (0, 0, -400)
+                token visibility = "invisible"
+                quatd xformOp:orient = (0.00496144090546385, 0.0026705314221149748, 0.47395282508594927, 0.8805322094955488)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (2.9813208090599455, 1.1662803043216683, 2.5424228366585955)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Camera "Camera_Corridor"
+            {
+                float2 clippingRange = (0.01, 10000000)
+                float focalLength = 24
+                float focusDistance = 400
+                bool omni:kit:cameraLock = 1
+                custom uniform vector3d omni:kit:centerOfInterest = (0, 0, -400)
+                token visibility = "invisible"
+                quatd xformOp:orient = (-0.46817544882219214, -0.5280839830762605, 0.5301359384144684, 0.4699946199052301)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-2.5380280284453898, 0.7089257131496436, 0.45693045839706914)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+        }
+    }
+}
+
+def Scope "Replicator"
+{
+    def OmniGraph "SDGPipeline"
+    {
+        token evaluationMode = "Automatic"
+        token evaluator:type = "execution"
+        token fabricCacheBacking = "Shared"
+        int2 fileFormatVersion = (1, 9)
+        custom int64 graph:variable:globalSeed (
+            customData = {
+                token scope = "private"
+            }
+            displayName = "globalSeed"
+        )
+        token pipelineStage = "pipelineStageSimulation"
+    }
+}
+

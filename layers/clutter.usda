@@ -1,0 +1,292 @@
+#usda 1.0
+(
+    defaultPrim = "Root"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "Root"
+{
+    over "Augmentation"
+    {
+        over "Clutter" (
+            doc = '''Place clutter prims here.
+Example:
+    def Cube "Box_01" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        double3 xformOp:translate = (1.0, 0.5, 0.05)
+        ...
+    }'''
+        )
+        {
+        }
+    }
+
+    def Xform "Augmentation_01"
+    {
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        def Xform "Clutter"
+        {
+            quatd xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Xform "Cluttr_static_01" (
+                prepend references = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Samples/Scene_Blox/Tutorial/obstacle_pile.usd@
+            )
+            {
+                quatf xformOp:orient = (0.70750785, 0, 0, 0.7067055)
+                float3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-0.4088515307830491, -1.0135950350721799, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                over "SM_BarelPlastic_A_01" (
+                    active = false
+                )
+                {
+                }
+
+                over "S_TrafficCone_03" (
+                    active = false
+                )
+                {
+                }
+
+                over "S_TrafficCone" (
+                    active = false
+                )
+                {
+                }
+
+                over "SM_CardBoxA_01"
+                {
+                    quatf xformOp:orient = (0.7083509, 0, 0, 0.7058605)
+                    float3 xformOp:scale = (0.01, 0.01, 0.01)
+                    double3 xformOp:translate = (-0.2745827705019537, 0.08017016905406948, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                    over "SM_CardBoxA_01" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "PhysxTriangleMeshCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxConvexHullCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "convexHull"
+                        bool physics:collisionEnabled = 1
+                    }
+                }
+
+                over "S_TrafficCone_02" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysxRigidBodyAPI"]
+                )
+                {
+                    bool physics:kinematicEnabled = 0
+                    bool physics:rigidBodyEnabled = 1
+                    float3 xformOp:rotateXYZ = (0, 0, 0)
+                    float3 xformOp:scale = (0.01, 0.01, 0.01)
+                    double3 xformOp:translate = (1.7070484207875813, 1.2816062934760613, 0.010000400000000001)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+
+                    over "S_TrafficCone" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "PhysxConvexHullCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "convexHull"
+                        bool physics:collisionEnabled = 1
+                        quatf xformOp:orient = (1, 0, 0, 0)
+                        float3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+                }
+
+                over "S_TrafficCone_01" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysxRigidBodyAPI"]
+                )
+                {
+                    bool physics:kinematicEnabled = 0
+                    bool physics:rigidBodyEnabled = 1
+                    float3 xformOp:rotateXYZ = (0, 0, 0)
+                    float3 xformOp:scale = (0.01, 0.01, 0.01)
+                    double3 xformOp:translate = (2.01144716322596, -0.059400685001948894, 0.010000400000000001)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+
+                    over "S_TrafficCone" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "PhysxConvexHullCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "convexHull"
+                        bool physics:collisionEnabled = 1
+                    }
+                }
+            }
+
+            def "WarningSign_A01_PR_NVD_01" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysxRigidBodyAPI", "PhysicsMassAPI"]
+                prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/DigitalTwin/Assets/Warehouse/Safety/Floor_Signs/Warning_A/WarningSign_A01_PR_NVD_01.usd@
+            )
+            {
+                bool physics:kinematicEnabled = 0
+                bool physics:rigidBodyEnabled = 1
+                double3 xformOp:rotateXYZ = (0, 0, -184.8072006557016)
+                float3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:scale:unitsResolve = (0.01, 0.01, 0.01)
+                double3 xformOp:translate = (-2.239544989414365, -0.9589957551068584, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale", "xformOp:scale:unitsResolve"]
+
+                over "SM_WarningSign_A01_Decals_01" (
+                    delete apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxConvexHullCollisionAPI"]
+                )
+                {
+                }
+
+                over "SM_WarningSign_A01_01" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "PhysxConvexHullCollisionAPI", "PhysicsMeshCollisionAPI"]
+                )
+                {
+                    uniform token physics:approximation = "convexHull"
+                    bool physics:collisionEnabled = 1
+                }
+            }
+
+            def "PlasticPail_A02_PR_V_NVD_01" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysxRigidBodyAPI", "PhysicsMassAPI"]
+                prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/DigitalTwin/Assets/Warehouse/Storage/Pails/Plastic_A/PlasticPail_A02_PR_V_NVD_01.usd@
+            )
+            {
+                bool physics:kinematicEnabled = 0
+                bool physics:rigidBodyEnabled = 1
+                quatf xformOp:orient = (1, 0, 0, 0)
+                float3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:scale:unitsResolve = (0.01, 0.01, 0.01)
+                double3 xformOp:translate = (-2.2375114632311845, -0.6097602793059931, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:scale:unitsResolve"]
+
+                over "SM_PlasticPail_A02_01" (
+                    delete apiSchemas = ["PhysicsMassAPI"]
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "PhysxConvexHullCollisionAPI", "PhysicsMeshCollisionAPI"]
+                )
+                {
+                    uniform token physics:approximation = "convexHull"
+                    bool physics:collisionEnabled = 1
+                }
+            }
+        }
+    }
+
+    over "Meshes"
+    {
+        over "Assets"
+        {
+            over "Door_0000"
+            {
+                over "Geom"
+                {
+                    over "Static"
+                    {
+                    }
+
+                    over "A06865e7a93064541911395c3271e1c34"
+                    {
+                    }
+                }
+            }
+
+            over "Door_YS2HVXZVALGD2PTUJQ888888_7qcYe"
+            {
+                over "Geom"
+                {
+                    over "Door_Frame"
+                    {
+                    }
+
+                    over "Door"
+                    {
+                    }
+                }
+            }
+
+            over "Door_YS3UEUZVAJ2V4PTUKU888888_mdynP"
+            {
+                over "Geom"
+                {
+                    over "DoorFrame"
+                    {
+                    }
+
+                    over "Door"
+                    {
+                    }
+                }
+            }
+
+            over "Toilet_YREQ63RVAJ2SUPTULA888888_YlDCP"
+            {
+                over "Geom"
+                {
+                    over "ToiletMain0001"
+                    {
+                    }
+
+                    over "ToiletSeat"
+                    {
+                    }
+
+                    over "ToiletLid"
+                    {
+                    }
+
+                    over "ToiletMain"
+                    {
+                    }
+
+                    over "ToiletKnob0001"
+                    {
+                    }
+
+                    over "ToiletKnob"
+                    {
+                    }
+                }
+            }
+
+            over "Toilet_YREQ6BBVAI7FMPTUJQ888888_KIiuW"
+            {
+                over "Geom"
+                {
+                    over "ToiletMain"
+                    {
+                    }
+
+                    over "ToiletKnob"
+                    {
+                    }
+
+                    over "ToiletKnob0001"
+                    {
+                    }
+
+                    over "ToiletLid"
+                    {
+                    }
+
+                    over "ToiletSeat"
+                    {
+                    }
+                }
+            }
+        }
+    }
+
+    over "Looks" (
+        active = false
+    )
+    {
+    }
+}
+

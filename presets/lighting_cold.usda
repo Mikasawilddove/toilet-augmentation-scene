@@ -1,0 +1,60 @@
+#usda 1.0
+(
+    defaultPrim = "Root"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = """COLD lighting preset — 7500K cool white (daylight/overcast).
+    All lights at original intensity but with cool color temperature.
+    Simulates daylight LED or overcast sky illumination."""
+)
+
+over "Root"
+{
+    over "Lights"
+    {
+        over "RectLight"
+        {
+            float inputs:intensity = 6000
+            float inputs:exposure = 0
+            color3f inputs:color = (0.85, 0.90, 1)
+            bool inputs:enableColorTemperature = 1
+            float inputs:colorTemperature = 7500
+        }
+
+        over "RectLight_01"
+        {
+            float inputs:intensity = 9000
+            float inputs:exposure = 0
+            color3f inputs:color = (0.85, 0.90, 1)
+            bool inputs:enableColorTemperature = 1
+            float inputs:colorTemperature = 7500
+        }
+
+        over "RectLight_02"
+        {
+            float inputs:intensity = 9000
+            float inputs:exposure = 3
+            color3f inputs:color = (0.85, 0.90, 1)
+            bool inputs:enableColorTemperature = 1
+            float inputs:colorTemperature = 7500
+        }
+
+        over "RectLight_03"
+        {
+            float inputs:intensity = 9000
+            float inputs:exposure = 3
+            color3f inputs:color = (0.85, 0.90, 1)
+            bool inputs:enableColorTemperature = 1
+            float inputs:colorTemperature = 7500
+        }
+
+        over "DomeLight"
+        {
+            float inputs:intensity = 1000
+            float inputs:exposure = 0
+            color3f inputs:color = (0.85, 0.90, 1)
+            bool inputs:enableColorTemperature = 1
+            float inputs:colorTemperature = 7500
+        }
+    }
+}

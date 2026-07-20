@@ -1,0 +1,140 @@
+#usda 1.0
+(
+    defaultPrim = "Root"
+    doc = """Door frame PhysX Collider fix layer.
+
+    Replaces the original Door_Frame Mesh convexHull collider (which fills the
+    U-shaped doorway opening, creating an air wall) with three independent
+    Box colliders: left jamb, right jamb, and lintel.
+
+    Must be placed AFTER start.usda in sublayer order (stronger opinion).
+
+    Cube convention: size=1, Scale=actual world dimensions, Translate=center.
+    All parent world scales are (1,1,1).
+    """
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "Root"
+{
+    over "Meshes"
+    {
+        over "Assets"
+        {
+            over "Door_YS2HVXZVALGD2PTUJQ888888_7qcYe"
+            {
+                over "Geom"
+                {
+                    over "Door_Frame"
+                    {
+                        bool physics:collisionEnabled = 0
+                    }
+
+                    over "Door"
+                    {
+                        bool physics:collisionEnabled = 0
+                    }
+                }
+            }
+
+            over "Door_YS3UEUZVAJ2V4PTUKU888888_mdynP"
+            {
+                over "Geom"
+                {
+                    over "DoorFrame"
+                    {
+                        bool physics:collisionEnabled = 0
+                    }
+
+                    over "Door"
+                    {
+                        bool physics:collisionEnabled = 0
+                    }
+                }
+            }
+        }
+    }
+
+    def "Augmentation_01"
+    {
+        def "CollisionFix"
+        {
+            def "DoorFrames"
+            {
+                def Cube "Door_YS2H_LeftJamb" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token physics:approximation = "boundingCube"
+                    bool physics:collisionEnabled = 1
+                    double size = 1
+                    float3 xformOp:scale = (0.1, 0.08, 2.502)
+                    double3 xformOp:translate = (2.472, -0.052, 1.263)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Door_YS2H_RightJamb" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token physics:approximation = "boundingCube"
+                    bool physics:collisionEnabled = 1
+                    double size = 1
+                    float3 xformOp:scale = (0.1, 0.08, 2.502)
+                    double3 xformOp:translate = (3.264, -0.052, 1.263)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Door_YS2H_Lintel" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token physics:approximation = "boundingCube"
+                    bool physics:collisionEnabled = 1
+                    double size = 1
+                    float3 xformOp:scale = (0.692, 0.08, 0.1)
+                    double3 xformOp:translate = (2.868, -0.052, 2.464)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Door_YS3U_LeftJamb" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token physics:approximation = "boundingCube"
+                    bool physics:collisionEnabled = 1
+                    double size = 1
+                    float3 xformOp:scale = (0.12, 0.08, 2.54)
+                    double3 xformOp:translate = (1.271, -0.04, 1.27)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Door_YS3U_RightJamb" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token physics:approximation = "boundingCube"
+                    bool physics:collisionEnabled = 1
+                    double size = 1
+                    float3 xformOp:scale = (0.12, 0.08, 2.54)
+                    double3 xformOp:translate = (2.372, -0.04, 1.27)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Door_YS3U_Lintel" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token physics:approximation = "boundingCube"
+                    bool physics:collisionEnabled = 1
+                    double size = 1
+                    float3 xformOp:scale = (0.981, 0.08, 0.1)
+                    double3 xformOp:translate = (1.821, -0.04, 2.48)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+        }
+    }
+}
+

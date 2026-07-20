@@ -1,0 +1,62 @@
+#usda 1.0
+(
+    defaultPrim = "Root"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = """PARTIAL_FAILURE lighting preset — simulates two spotlight failures.
+    RectLight_02 (door area spotlight, 35 deg cone) OFF.
+    RectLight_03 (cubicle spotlight, 35 deg cone) OFF.
+    All other lights at normal intensity.
+    Simulates: two accent lights burned out / circuit failure."""
+)
+
+over "Root"
+{
+    over "Lights"
+    {
+        over "RectLight"
+        {
+            float inputs:intensity = 6000
+            float inputs:exposure = 0
+            color3f inputs:color = (1, 1, 1)
+            bool inputs:enableColorTemperature = 0
+            float inputs:colorTemperature = 6500
+        }
+
+        over "RectLight_01"
+        {
+            float inputs:intensity = 9000
+            float inputs:exposure = 0
+            color3f inputs:color = (1, 1, 1)
+            bool inputs:enableColorTemperature = 0
+            float inputs:colorTemperature = 6500
+        }
+
+        over "RectLight_02"
+        {
+            float inputs:intensity = 0
+            float inputs:exposure = 0
+            color3f inputs:color = (1, 1, 1)
+            bool inputs:enableColorTemperature = 0
+            float inputs:colorTemperature = 6500
+        }
+
+        over "RectLight_03"
+        {
+            float inputs:intensity = 0
+            float inputs:exposure = 0
+            color3f inputs:color = (1, 1, 1)
+            bool inputs:enableColorTemperature = 0
+            float inputs:colorTemperature = 6500
+        }
+
+        over "DomeLight"
+        {
+            float inputs:intensity = 1000
+            float inputs:exposure = 0
+            color3f inputs:color = (1, 1, 1)
+            bool inputs:enableColorTemperature = 0
+            float inputs:colorTemperature = 6500
+        }
+    }
+}

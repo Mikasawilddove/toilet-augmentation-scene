@@ -1,0 +1,147 @@
+#usda 1.0
+(
+    defaultPrim = "Root"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "Root"
+{
+    over "Augmentation"
+    {
+        over "VisualDirt" (
+            doc = '''Place visual dirt prims here.
+Example:
+    def Mesh "Stain_Large_01" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double3 xformOp:translate = (1.5, -2.0, 0.0001)
+        ...
+    }'''
+        )
+        {
+        }
+    }
+
+    over "Augmentation_01"
+    {
+        def Xform "dirt"
+        {
+            quatd xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Mesh "Plane"
+            {
+                float3[] extent = [(-0.5, -0.5, 0), (0.5, 0.5, 0)]
+                int[] faceVertexCounts = [4]
+                int[] faceVertexIndices = [0, 1, 3, 2]
+                normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                point3f[] points = [(-0.5, -0.5, 0), (0.5, -0.5, 0), (-0.5, 0.5, 0), (0.5, 0.5, 0)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-1.6138510330534224, -0.9094282006610338, 0.004616510864831905)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Mesh "Plane_01"
+            {
+                float3[] extent = [(-0.5, -0.5, 0), (0.5, 0.5, 0)]
+                int[] faceVertexCounts = [4]
+                int[] faceVertexIndices = [0, 1, 3, 2]
+                normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                point3f[] points = [(-0.5, -0.5, 0), (0.5, -0.5, 0), (-0.5, 0.5, 0), (0.5, 0.5, 0)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-0.34523916523059356, 0.0713477227002805, 0.013824166942167565)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Scope "Look"
+            {
+            }
+        }
+    }
+
+    over "Looks" (
+        active = true
+    )
+    {
+        def Material "OmniPBR"
+        {
+        }
+
+        def Material "OmniSurface"
+        {
+        }
+
+        def Material "OmniGlass"
+        {
+        }
+
+        over "Water" (
+            active = false
+        )
+        {
+            over "Shader"
+            {
+                float inputs:depth = 1
+                float inputs:roughness = 0.2
+                float inputs:roughness_texture_influence = -0.3
+                color3f inputs:transmission_color = (0.99999, 0.9999977, 1)
+            }
+        }
+
+        over "Water_Pool_Clear_Blue" (
+            active = false
+        )
+        {
+        }
+    }
+
+    over "Disk" (
+        active = false
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = None (
+            bindMaterialAs = "weakerThanDescendants"
+        )
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    over "Meshes"
+    {
+        over "Assets"
+        {
+            over "Door_YS3UEUZVAJ2V4PTUKU888888_mdynP"
+            {
+                over "Geom"
+                {
+                    over "DoorFrame"
+                    {
+                        bool physics:collisionEnabled = 0
+                    }
+                }
+            }
+        }
+    }
+}
+

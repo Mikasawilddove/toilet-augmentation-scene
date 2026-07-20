@@ -1,0 +1,45 @@
+#usda 1.0
+(
+    defaultPrim = "Root"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+# ============================================================================
+# layers/surface_physics.usda — Local friction/slippery zones
+# ============================================================================
+#
+# Edit this layer to define surface physics overrides:
+#   - Wet floor near sinks
+#   - Slippery tile areas
+#   - Carpet/mat friction zones
+#
+# Rules:
+#   - Place zones under /Root/Augmentation/SurfaceZones
+#   - Each zone is a thin box/plane with PhysicsMaterialAPI
+#   - Zones should NOT block robot movement (use contact reporting)
+#   - Keep zone thickness < 1mm to avoid collision interference
+#   - Use physics:collisionEnabled = false if visual-only
+
+over "Root"
+{
+    over "Augmentation"
+    {
+        over "SurfaceZones" (
+            doc = """Place surface physics zones here.
+Example:
+    def Cube "WetFloor_01" (
+        prepend apiSchemas = ["PhysicsMaterialAPI"]
+    )
+    {
+        double3 xformOp:translate = (2.0, -1.0, 0.001)
+        float3 xformOp:scale = (0.5, 0.5, 0.0005)
+        uniform token[] xformOpOrder = [...]
+        float physics:dynamicFriction = 0.2
+        float physics:staticFriction = 0.3
+    }"""
+        )
+        {
+        }
+    }
+}
