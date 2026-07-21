@@ -74,6 +74,17 @@ Example:
             def Scope "Look"
             {
             }
+
+            over "Looks"
+            {
+                over "water_clean"
+                {
+                    over "Shader"
+                    {
+                        float inputs:opacity_threshold = 0
+                    }
+                }
+            }
         }
     }
 

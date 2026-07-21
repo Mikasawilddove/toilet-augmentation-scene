@@ -7,8 +7,8 @@
                 double radius = 5
             }
             dictionary Perspective = {
-                double3 position = (2.9116536945542344, 1.0956884860436509, 1.5594251110225057)
-                double3 target = (2.601840634470453, -3.16375998771508, -0.012137099215025371)
+                double3 position = (-0.5699950358907319, -0.02320900603552372, 2.483299182818493)
+                double3 target = (-1.3638978852291124, -1.4370111611320597, -2.672257882854962)
             }
             dictionary Right = {
                 double3 position = (0, -5, 0)
@@ -28,7 +28,7 @@
             int version = 1
         }
         dictionary omni_layer = {
-            string authoring_layer = "./toilet_augmented_root.usda"
+            string authoring_layer = "/home/stardust/isaacsim/toilet_augmentation_work/layers/visual_dirt.usda"
         }
         int refinementOverrideImplVersion = 0
         dictionary renderSettings = {
@@ -142,14 +142,14 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                     }
 
                     over "Door" (
-                        prepend apiSchemas = ["MaterialBindingAPI"]
+                        prepend apiSchemas = ["MaterialBindingAPI", "PhysxConvexHullCollisionAPI"]
                     )
                     {
                         rel material:binding = </Root/Meshes/Assets/Door_0000/Materials/MI_650ff3d1e7e5280001ddda1c> (
                             bindMaterialAs = "strongerThanDescendants"
                         )
                         vector3f physics:angularVelocity = (-2.5889311e-21, 2.4095894e-21, -3.543131e-27)
-                        uniform token physics:approximation = "boundingCube"
+                        uniform token physics:approximation = "convexHull"
                         bool physics:collisionEnabled = 1
                         vector3f physics:velocity = (4.0181575e-16, -1.2681841e-18, 5.046917e-24)
                         quatf xformOp:orient = (0.7071068, 6.118627e-8, -5.465605e-8, 0.7071067)
