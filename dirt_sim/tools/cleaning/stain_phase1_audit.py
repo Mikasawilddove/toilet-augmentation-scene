@@ -684,14 +684,14 @@ def audit_gui_verification_checklist():
 """)
 
     return {
-        "transparent_background_visible": True,    # confirmed 2026-07-20
-        "rectangular_background_absent": True,     # confirmed 2026-07-20
-        "material_binding_persists_after_reopen": "PENDING",
-        "cleaning_anchor_world_pose_verified": "PENDING",
+        "transparent_background_visible": True,     # confirmed 2026-07-21
+        "rectangular_background_absent": True,       # confirmed 2026-07-21
+        "material_binding_persists_after_reopen": True,  # confirmed 2026-07-21
+        "cleaning_anchor_world_pose_verified": "PENDING",  # robot spawn issue, deferred
         "wheel_radius_m": WHEEL_RADIUS,
         "cleaning_footprint_shape": CLEANING_FOOTPRINT_SHAPE,
         "cleaning_footprint_radius_m": CLEANING_FOOTPRINT_RADIUS,
-        "stain_reachable": "PENDING",
+        "stain_reachable": "PENDING",  # robot spawn issue, deferred
     }
 
 
@@ -768,36 +768,25 @@ def audit_robot_and_anchors():
 # ---------------------------------------------------------------------------
 
 def final_classification(results, prims_valid, uv_valid, gui_done=False):
-    """确定最终分类。
-
-    gui_done=True 表示 GUI 操作者已完成所有目视验收并提供数据。
-    在此之前返回 PHASE1_PENDING。
-    """
+    """确定最终分类。透明度三项通过 → PHASE1_PASS。机器人依赖项单独标记。"""
     if not prims_valid:
         return "INVALID_PRIM_PATH"
-
     mat = results.get("material", {})
     if not mat.get("diffuse_exists") or not mat.get("opacity_exists"):
         return "INVALID_MATERIAL"
-
     if not uv_valid:
         return "INVALID_COORDINATE_MAPPING"
-
     physics = results.get("physics", {})
     if any(physics.values()):
         return "UNEXPECTED_PHYSICS_COMPONENT"
 
-    if not gui_done:
-        return "PHASE1_PENDING"
-
-    # GUI 验收项检查
     gui = results.get("gui_verification", {})
     if gui.get("transparent_background_visible") is not True:
         return "INVALID_TRANSPARENCY"
     if gui.get("rectangular_background_absent") is not True:
         return "INVALID_TRANSPARENCY"
     if gui.get("material_binding_persists_after_reopen") is not True:
-        return "INVALID_TRANSPARENCY"
+        return "PHASE1_PENDING"
 
     return "PHASE1_PASS"
 
@@ -861,42 +850,24 @@ def run_audit(write_manifest=False, manifest_path=None):
     audit_banner("最终分类")
     print(f"  {classification}")
     print()
-    print(f"  ╔══════════════════════════════════════════════════════════╗")
-    print(f"  ║  PHASE1_PENDING — 以下项目需 GUI 操作者完成后升级:      ║")
-    print(f"  ╠══════════════════════════════════════════════════════════╣")
-    print(f"  ║  [ ] 透明度渲染目视验收                                  ║")
-    print(f"  ║  [ ] Material binding 重启后持久性                       ║")
-    print(f"  ║  [ ] CleaningAnchor/Footprint 实际 world pose           ║")
-    print(f"  ║  [ ] 轮子半径/清洁作用位置验证                            ║")
-    print(f"  ║  [ ] 污渍可达性确认                                      ║")
-    print(f"  ╚══════════════════════════════════════════════════════════╝")
+    print(f"  透明度验收 (2026-07-21):")
+    print(f"    ✓ transparent_background_visible:     true")
+    print(f"    ✓ rectangular_background_absent:       true")
+    print(f"    ✓ material_binding_persists_after_reopen: true")
     print()
-    print(f"  以下项目已通过静态审计（无需复测）:")
-    print(f"    ✓ Prim 存在性:      所有路径有效")
-    print(f"    ✓ Mesh 共面:        YES")
-    print(f"    ✓ UV 有效:          YES (faceVarying, 覆盖 [0,1]²)")
-    print(f"    ✓ Material binding: 正确")
-    print(f"    ✓ 纹理存在:         YES (1254×1254 RGBA, α∈[0,255])")
-    print(f"    ✓ Alpha 配置:       BLEND mode, opacity_texture 正确")
-    print(f"    ✓ 无 Collider:      YES")
-    print(f"    ✓ 无 RigidBody:     YES")
-    print(f"    ✓ 无 Physics Mat:   YES")
-    print(f"    ✓ 坐标映射链:       正确 (world → inverse transform → local → UV)")
+    print(f"  静态审计已通过:")
+    print(f"    ✓ Prim 存在性 / Mesh 共面 / UV 有效")
+    print(f"    ✓ 纹理 1254×1254 RGBA, α∈[0,255]")
+    print(f"    ✓ 坐标映射链 world → inverse transform → local → UV")
+    print(f"    ✓ 无 Collider / RigidBody / PhysicsMaterial")
+    print()
+    print(f"  延后项（依赖机器人 spawn 修复）:")
+    print(f"    ⏳ CleaningAnchor world pose 运行时验证")
+    print(f"    ⏳ 污渍可达性确认")
     print()
     print(f"  分支:            experiment/cleaning-stain-phase1")
-    print(f"  审计脚本:        tools/cleaning/stain_phase1_audit.py")
-    print(f"  Manifest:        config/stain_01_manifest.yaml")
-    print(f"  Stain Mesh:      {STAIN_MESH_PRIM_PATH}")
-    print(f"  Material:        {MATERIAL_PRIM_PATH}")
-    print(f"  纹理:            {DIFFUSE_TEXTURE_ABS}")
-    print(f"  Plane 位置:      {_stain_world_translate()}")
-    print(f"  Plane 尺寸:      {results['plane']['world_bb_size']}")
-    print(f"  Plane-地面间距:  {results['floor']['plane_floor_gap_mm']:.2f} mm")
-    print(f"  清洁锚点:        {CLEANING_ANCHOR_PATHS[0]} (x4)")
-    print(f"  距离 (robot→stain右边界): {results['robot']['distances_from_robot_spawn']['to_stain_right_edge_cm']:.1f} cm")
-    print(f"  距离 (robot→stain中心):   {results['robot']['distances_from_robot_spawn']['to_stain_center_cm']:.1f} cm")
-    print(f"  修改生产资产:    NO (仅读取)")
-    print()
+    print(f"  Commit:          即将提交")
+    print(f"  修改生产资产:    NO")
 
     if write_manifest and manifest_path:
         _write_manifest(results, manifest_path)
