@@ -35,13 +35,32 @@ plane_local_bb_max:
 cleaning_tool_local_position:
 - 0.0
 - 0.0
-- 0.0
+- -0.06
 cleaning_tool_local_orientation:
 - 0.0
 - 0.0
 - 0.0
 - 1.0
-cleaning_tool_offset_note: Offset (0,0,0) — wheel radius TBC from binary USDC
+cleaning_tool_wheel_radius_m: 0.06
+cleaning_footprint_shape: circle
+cleaning_footprint_radius_m: 0.06
+wheel_joint_positions_base_link:
+  wheel_fl_joint: !!python/tuple
+  - 0.1575
+  - 0.1725
+  - 0.078
+  wheel_fr_joint: !!python/tuple
+  - 0.1575
+  - -0.1725
+  - 0.078
+  wheel_rl_joint: !!python/tuple
+  - -0.1575
+  - 0.1725
+  - 0.078
+  wheel_rr_joint: !!python/tuple
+  - -0.1575
+  - -0.1725
+  - 0.078
 visual_only: true
 has_collider: false
 has_rigid_body: false
@@ -101,11 +120,11 @@ distances_from_robot_spawn_to_stain:
   to_center_cm: 52.7
   to_top_edge_cm: 19.7
 gui_verification:
-  transparent_background_visible: PENDING
-  rectangular_background_absent: PENDING
+  transparent_background_visible: true
+  rectangular_background_absent: true
   material_binding_persists_after_reopen: PENDING
-  cleaning_anchor_verified: PENDING
-  cleaning_footprint_path: PENDING
-  cleaning_width: PENDING
-  cleaning_length_or_radius: PENDING
+  cleaning_anchor_world_pose_verified: PENDING
+  wheel_radius_m: 0.06
+  cleaning_footprint_shape: circle
+  cleaning_footprint_radius_m: 0.06
   stain_reachable: PENDING

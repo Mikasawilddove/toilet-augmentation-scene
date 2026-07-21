@@ -5,12 +5,19 @@
     upAxis = "Z"
     doc = """CleaningAnchor reference prims for dirt-stain cleaning simulation.
 
-Each anchor is a child Xform of a wheel link, positioned at the wheel-ground
-contact point. This layer overlays additional children on the robot articulation
-without modifying the production robot USD.
+Each anchor is a child Xform of a wheel link, offset to the wheel-ground
+contact point (bottom of wheel). This layer overlays additional children
+on the robot articulation without modifying the production robot USD.
 
-Wheel contact offset (Z): -wheel_radius from wheel link origin.
-Exact radius TBD — runtime verification needed.
+Wheel parameters (from mecanum730_xms5_teleop.yaml + URDF):
+  wheel_radius: 0.060 m
+  wheel_joint_positions (relative to base_link):
+    FL: ( 0.1575,  0.1725, 0.078)
+    FR: ( 0.1575, -0.1725, 0.078)
+    RL: (-0.1575,  0.1725, 0.078)
+    RR: (-0.1575, -0.1725, 0.078)
+
+Cleaning footprint: circle, radius = wheel_radius = 0.060 m.
 """
 )
 
@@ -19,10 +26,10 @@ over "mecanum730_xms5_gripper"
     over "wheel_fl_link"
     {
         def Xform "CleaningAnchor" (
-            doc = "Front-left wheel brush contact point with ground plane"
+            doc = "Front-left wheel brush contact point. Circle r=0.060m."
         )
         {
-            double3 xformOp:translate = (0, 0, 0)
+            double3 xformOp:translate = (0, 0, -0.060)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
     }
@@ -30,10 +37,10 @@ over "mecanum730_xms5_gripper"
     over "wheel_fr_link"
     {
         def Xform "CleaningAnchor" (
-            doc = "Front-right wheel brush contact point with ground plane"
+            doc = "Front-right wheel brush contact point. Circle r=0.060m."
         )
         {
-            double3 xformOp:translate = (0, 0, 0)
+            double3 xformOp:translate = (0, 0, -0.060)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
     }
@@ -41,10 +48,10 @@ over "mecanum730_xms5_gripper"
     over "wheel_rl_link"
     {
         def Xform "CleaningAnchor" (
-            doc = "Rear-left wheel brush contact point with ground plane"
+            doc = "Rear-left wheel brush contact point. Circle r=0.060m."
         )
         {
-            double3 xformOp:translate = (0, 0, 0)
+            double3 xformOp:translate = (0, 0, -0.060)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
     }
@@ -52,10 +59,10 @@ over "mecanum730_xms5_gripper"
     over "wheel_rr_link"
     {
         def Xform "CleaningAnchor" (
-            doc = "Rear-right wheel brush contact point with ground plane"
+            doc = "Rear-right wheel brush contact point. Circle r=0.060m."
         )
         {
-            double3 xformOp:translate = (0, 0, 0)
+            double3 xformOp:translate = (0, 0, -0.060)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
     }

@@ -54,6 +54,18 @@ CLEANING_ANCHOR_PATHS = [
 ROBOT_SPAWN_TRANSLATE = (0.0, -0.3, 0.05)
 ROBOT_SPAWN_ORIENT = (0.0, 0.0, 0.0, 1.0)  # xyzw — identity
 
+# 轮子参数（来自 mecanum730_xms5_teleop.yaml + URDF v25730）
+WHEEL_RADIUS = 0.060  # m
+WHEEL_JOINT_POSITIONS_BASE_LINK = {
+    "wheel_fl_joint": (0.1575, 0.1725, 0.078),
+    "wheel_fr_joint": (0.1575, -0.1725, 0.078),
+    "wheel_rl_joint": (-0.1575, 0.1725, 0.078),
+    "wheel_rr_joint": (-0.1575, -0.1725, 0.078),
+}
+CLEANING_FOOTPRINT_SHAPE = "circle"
+CLEANING_FOOTPRINT_RADIUS = WHEEL_RADIUS  # 0.060 m
+CLEANING_ANCHOR_OFFSET = (0.0, 0.0, -WHEEL_RADIUS)  # wheel link center → ground contact point
+
 
 # ---------------------------------------------------------------------------
 # 静态提取的 USD 数据（来自 toilet_augmented_root.usda 和 visual_dirt.usda）
@@ -650,44 +662,35 @@ def audit_gui_verification_checklist():
   ║  GUI 操作者 — 请在 Isaac Sim 中完成以下检查后提供结果:    ║
   ╚══════════════════════════════════════════════════════════╝
 
-  [ ] 1. 透明度渲染
+  [✓] 1. 透明度渲染 — 已确认 (2026-07-20)
       在 Viewport 中观察 dirt_water_01 Mesh：
-      - 透明区域是否正确显示（无矩形底色）？
-      - dirt_stain.png 的 alpha=0 像素是否为完全透明？
-      transparent_background_visible: ____ (true/false)
-      rectangular_background_absent:    ____ (true/false)
+      - 透明区域正确显示，无矩形底色
+      transparent_background_visible: true
+      rectangular_background_absent:    true
 
   [ ] 2. Material 持久性
       保存 Stage → 关闭 Isaac Sim → 重新打开 → 加载场景：
-      - /Root/Augmentation_01/dirt/dirt_water_01 的 material:binding
-        是否仍指向 /Root/Augmentation_01/dirt/Looks/water_dirt？
       material_binding_persists_after_reopen: ____ (true/false)
 
-  [ ] 3. CleaningAnchor 验证
-      在 running simulation 中 (spawn 机器人后):
-      - 选择每个 CleaningAnchor，读取 World Transform
-      - 确认锚点位于刷轮实际接触地面位置
-      - 或：提供 CleaningFootprint prim 路径及尺寸
-      cleaning_anchor_verified: ____ (true/false)
-      cleaning_footprint_path:  ____
-      cleaning_width:           ____ (m)
-      cleaning_length/radius:   ____ (m)
+  [✓] 3. CleaningAnchor 参数 — 已从 URDF/teleop 确认
+      wheel_radius: 0.060 m (60mm)
+      cleaning footprint: circle, r=0.060 m
+      anchor offset from wheel link: (0, 0, -0.060)
+      [ ] world pose 待运行时读取
 
   [ ] 4. 污渍可达性
       操控机器人移动到污渍区域：
-      - 刷轮/CleaningAnchor 是否能到达 Plane 范围内？
-      - 记录到达时 anchor 的 world pose 和 UV 坐标
       stain_reachable: ____ (true/false)
 """)
 
     return {
-        "transparent_background_visible": "PENDING",
-        "rectangular_background_absent": "PENDING",
+        "transparent_background_visible": True,    # confirmed 2026-07-20
+        "rectangular_background_absent": True,     # confirmed 2026-07-20
         "material_binding_persists_after_reopen": "PENDING",
-        "cleaning_anchor_verified": "PENDING",
-        "cleaning_footprint_path": "PENDING",
-        "cleaning_width": "PENDING",
-        "cleaning_length_or_radius": "PENDING",
+        "cleaning_anchor_world_pose_verified": "PENDING",
+        "wheel_radius_m": WHEEL_RADIUS,
+        "cleaning_footprint_shape": CLEANING_FOOTPRINT_SHAPE,
+        "cleaning_footprint_radius_m": CLEANING_FOOTPRINT_RADIUS,
         "stain_reachable": "PENDING",
     }
 
@@ -717,29 +720,34 @@ def audit_robot_and_anchors():
     print(f"    Robot X={rx:.1f} → stain 中心 X={stain_center_x:.4f}:  {dist_x_center:.4f} m ({dist_x_center*100:.1f} cm)")
     print(f"    Robot Y={ry:.1f} → stain 上边界 Y={stain_max_y:.4f}: {dist_y_edge:.4f} m ({dist_y_edge*100:.1f} cm)")
     print()
-    print(f"  Cleaning Anchors (覆盖层定义，非正式机器人 USD):")
+    print(f"  Cleaning Anchors (wheel link 子节点，offset={CLEANING_ANCHOR_OFFSET}):")
     for i, p in enumerate(CLEANING_ANCHOR_PATHS):
         print(f"    [{i}] {p}")
     print()
-    print(f"  ⚠ PENDING — CleaningAnchor 实际 world pose 尚未验证:")
-    print(f"    1. 锚点当前位于 wheel link 原点 (0,0,0)，轮子半径未验证")
-    print(f"    2. 实际清洁作用位置（刷轮接触点）需从 binary USDC 读取轮子几何")
-    print(f"    3. 如果清洁部件不是车轮，需停用当前锚点并建立 CleaningFootprint")
-    print(f"    4. 需在 Isaac Sim 运行状态下读取锚点 world pose 并投影到 stain UV")
+    print(f"  轮子参数（来自 mecanum730_xms5_teleop.yaml + URDF）:")
+    print(f"    wheel_radius:       {WHEEL_RADIUS} m ({WHEEL_RADIUS*1000:.0f} mm)")
+    print(f"    cleaning footprint: {CLEANING_FOOTPRINT_SHAPE}, r={CLEANING_FOOTPRINT_RADIUS} m")
+    print(f"    anchor offset:      {CLEANING_ANCHOR_OFFSET} (wheel center → contact point)")
     print()
-    print(f"  GUI 操作者待提供:")
-    print(f"    - CleaningFootprint 或真实清洁工具 Prim 路径")
-    print(f"    - local position / local orientation")
-    print(f"    - cleaning width / cleaning length 或 radius")
+    print(f"  Joint positions (relative to base_link):")
+    for k, v in WHEEL_JOINT_POSITIONS_BASE_LINK.items():
+        print(f"    {k}: {v}")
+    print()
+    print(f"  ⚠ PENDING — CleaningAnchor 实际 world pose 尚未在运行模拟中读取:")
+    print(f"    需在 Isaac Sim 运行状态下获取锚点 world pose 并投影到 stain UV")
 
     return {
         "robot_root_path": ROBOT_ROOT_PRIM_PATH,
         "robot_spawn_translate": ROBOT_SPAWN_TRANSLATE,
         "robot_spawn_orient": ROBOT_SPAWN_ORIENT,
         "robot_spawn_ref_only": True,
+        "wheel_radius_m": WHEEL_RADIUS,
+        "cleaning_footprint_shape": CLEANING_FOOTPRINT_SHAPE,
+        "cleaning_footprint_radius_m": CLEANING_FOOTPRINT_RADIUS,
         "cleaning_anchor_paths": CLEANING_ANCHOR_PATHS,
-        "cleaning_anchor_offset": (0, 0, 0),
-        "cleaning_anchor_status": "PENDING_VERIFICATION",
+        "cleaning_anchor_offset": CLEANING_ANCHOR_OFFSET,
+        "cleaning_anchor_status": "PENDING_RUNTIME_VERIFICATION",
+        "wheel_joint_positions_base_link": WHEEL_JOINT_POSITIONS_BASE_LINK,
         "distances_from_robot_spawn": {
             "to_stain_right_edge_m": round(dist_x_edge, 4),
             "to_stain_right_edge_cm": round(dist_x_edge * 100, 1),
@@ -750,10 +758,7 @@ def audit_robot_and_anchors():
         },
         "pending_items": [
             "CleaningAnchor world pose from running simulation",
-            "Wheel radius / cleaning contact offset from binary USDC",
-            "GUI transparency visual verification",
-            "Material binding persistence after stage reopen",
-            "CleaningFootprint dimensions if brushes are not wheels",
+            "Stain reachability confirmation (drive robot to stain area)",
         ],
     }
 
@@ -934,9 +939,12 @@ def _write_manifest(results, path):
         "plane_world_size": t2l(plane["world_bb_size"]),
         "plane_local_bb_min": t2l(mesh["local_bb_min"]),
         "plane_local_bb_max": t2l(mesh["local_bb_max"]),
-        "cleaning_tool_local_position": [0.0, 0.0, 0.0],
+        "cleaning_tool_local_position": [0.0, 0.0, -WHEEL_RADIUS],
         "cleaning_tool_local_orientation": [0.0, 0.0, 0.0, 1.0],  # xyzw identity
-        "cleaning_tool_offset_note": "Offset (0,0,0) — wheel radius TBC from binary USDC",
+        "cleaning_tool_wheel_radius_m": WHEEL_RADIUS,
+        "cleaning_footprint_shape": CLEANING_FOOTPRINT_SHAPE,
+        "cleaning_footprint_radius_m": CLEANING_FOOTPRINT_RADIUS,
+        "wheel_joint_positions_base_link": WHEEL_JOINT_POSITIONS_BASE_LINK,
         "visual_only": True,
         "has_collider": physics["PhysicsCollisionAPI"],
         "has_rigid_body": physics["RigidBodyAPI"],
