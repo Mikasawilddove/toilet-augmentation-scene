@@ -1,0 +1,26 @@
+# Cleaning Phase 2 — Opacity Interaction Configuration
+# Single-stain opacity control via OmniPBR inputs:opacity_constant
+
+stain_id: dirt_water_01
+stain_prim_path: /Root/Augmentation_01/dirt/dirt_water_01
+stain_material_path: /Root/Augmentation_01/dirt/Looks/water_dirt
+stain_shader_path: /Root/Augmentation_01/dirt/Looks/water_dirt/Shader
+opacity_attr_name: inputs:opacity_constant
+
+brush_anchor_paths:
+  - /World/robots/x/mecanum730_xms5_gripper/wheel_fl_link/CleaningBrushAnchor_FL
+  - /World/robots/x/mecanum730_xms5_gripper/wheel_fr_link/CleaningBrushAnchor_FR
+  - /World/robots/x/mecanum730_xms5_gripper/wheel_rl_link/CleaningBrushAnchor_RL
+  - /World/robots/x/mecanum730_xms5_gripper/wheel_rr_link/CleaningBrushAnchor_RR
+
+geometry_source: SIMULATED_PROXY
+brush_footprint_size: [0.080, 0.050]  # length x width (m)
+footprint_type: rectangle
+
+clean_rate_per_second: 0.20
+minimum_overlap_ratio: 0.05
+update_hz: 10.0
+
+visual_only: true
+physics_effect_enabled: false
+backend_used: physx_wheels
