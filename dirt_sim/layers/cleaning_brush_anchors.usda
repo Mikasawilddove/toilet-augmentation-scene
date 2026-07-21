@@ -1,0 +1,78 @@
+#usda 1.0
+(
+    defaultPrim = "mecanum730_xms5_gripper"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = """CleaningBrushAnchor layer — virtual brush prims for cleaning simulation.
+
+Each anchor is a child Xform of a wheel link, positioned at the simulated brush
+center relative to the wheel. Wheel links serve as parent reference only.
+
+Brush parameters (SIMULATED — not measured):
+  Data source: derived from wheel geometry (mecanum730_xms5_teleop.yaml + URDF v25730)
+  wheel_radius:  0.060 m
+  brush_radius:  0.040 m (cylindrical brush)
+  brush_width:   0.050 m (contact width along brush axis / Y direction)
+  brush_length:  0.080 m (contact length = 2×brush_radius, along travel / X direction)
+  Footprint: rectangle, 0.080m (X, travel dir) × 0.050m (Y, brush axis)
+  Z offset: ground contact level = wheel_center_z - wheel_radius + brush_radius
+          = -0.060 + 0.040 = -0.020 m
+  Y offset: ±0.090 m (brush center outside wheel)
+
+Wheel link joint positions (base_link frame):
+  FL: ( 0.1575,  0.1725, 0.078)
+  FR: ( 0.1575, -0.1725, 0.078)
+  RL: (-0.1575,  0.1725, 0.078)
+  RR: (-0.1575, -0.1725, 0.078)
+
+This layer does NOT modify the production robot USD.
+Old cleaning_anchors.usda (wheel-center contact points) preserved for audit.
+"""
+)
+
+over "mecanum730_xms5_gripper"
+{
+    over "wheel_fl_link"
+    {
+        def Xform "CleaningBrushAnchor_FL" (
+            doc = """Front-left cleaning brush anchor. SIMULATED."""
+        )
+        {
+            double3 xformOp:translate = (0.0, 0.090, -0.065)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    over "wheel_fr_link"
+    {
+        def Xform "CleaningBrushAnchor_FR" (
+            doc = """Front-right cleaning brush anchor. SIMULATED."""
+        )
+        {
+            double3 xformOp:translate = (0.0, -0.090, -0.065)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    over "wheel_rl_link"
+    {
+        def Xform "CleaningBrushAnchor_RL" (
+            doc = """Rear-left cleaning brush anchor. SIMULATED."""
+        )
+        {
+            double3 xformOp:translate = (0.0, 0.090, -0.065)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    over "wheel_rr_link"
+    {
+        def Xform "CleaningBrushAnchor_RR" (
+            doc = """Rear-right cleaning brush anchor. SIMULATED."""
+        )
+        {
+            double3 xformOp:translate = (0.0, -0.090, -0.065)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
