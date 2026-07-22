@@ -127,10 +127,8 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                         rel material:binding = </Root/Meshes/Assets/Door_0000/Materials/MI_650ff3d1e7e5280001ddda1c> (
                             bindMaterialAs = "strongerThanDescendants"
                         )
-                        vector3f physics:angularVelocity = (0, 0, 0)
                         uniform token physics:approximation = "sdf"
                         bool physics:collisionEnabled = 1
-                        vector3f physics:velocity = (0, 0, 0)
                         quatf xformOp:orient = (1, 0, 0, 0)
                         float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (8.743802126787159e-9, 8.789359240424233e-10, 4.887421667376657e-8)
@@ -144,10 +142,8 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                         rel material:binding = </Root/Meshes/Assets/Door_0000/Materials/MI_650ff3d1e7e5280001ddda1c> (
                             bindMaterialAs = "strongerThanDescendants"
                         )
-                        vector3f physics:angularVelocity = (-2.5889311e-21, 2.4095894e-21, -3.543131e-27)
                         uniform token physics:approximation = "convexHull"
                         bool physics:collisionEnabled = 1
-                        vector3f physics:velocity = (4.0181575e-16, -1.2681841e-18, 5.046917e-24)
                         quatf xformOp:orient = (0.7071068, 6.118627e-8, -5.465605e-8, 0.7071067)
                         float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (-0.3854947090148926, 0.40212902426719666, 4.0650209598425135e-7)
@@ -162,8 +158,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                 {
                     over "Static"
                     {
-                        vector3f physics:angularVelocity = (0, 0, 0)
-                        vector3f physics:velocity = (0, 0, 0)
                         quatf xformOp:orient = (1, 0, 0, 0)
                         float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (3.382765054702759, 0.9547650218009949, -1.1764999628067017)
@@ -172,8 +166,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
 
                     over "A06865e7a93064541911395c3271e1c34"
                     {
-                        vector3f physics:angularVelocity = (3.7081748e-21, 9.8233546e-20, 4.2884965e-23)
-                        vector3f physics:velocity = (1.1155783e-16, -8.0261205e-16, -5.5217694e-22)
                         quatf xformOp:orient = (0.7071068, 2.29129e-8, -1.0422827e-9, -0.7071067)
                         float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (1.396533727645874, -3.705645799636841, -1.176499366760254)
@@ -190,10 +182,8 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                         prepend apiSchemas = ["PhysxTriangleMeshCollisionAPI", "PhysxSDFMeshCollisionAPI"]
                     )
                     {
-                        vector3f physics:angularVelocity = (0, 0, 0)
                         uniform token physics:approximation = "sdf"
                         bool physics:collisionEnabled = 1
-                        vector3f physics:velocity = (0, 0, 0)
                         quatf xformOp:orient = (1, 0, 0, 0)
                         float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (-1.0712722797734386e-7, 9.717897597738556e-10, -2.6455053703244857e-9)
@@ -204,9 +194,7 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                         prepend apiSchemas = ["PhysxSDFMeshCollisionAPI", "PhysxConvexHullCollisionAPI", "PhysxConvexDecompositionCollisionAPI"]
                     )
                     {
-                        vector3f physics:angularVelocity = (1.1029199e-15, 1.3132148e-13, 6.834145e-7)
                         uniform token physics:approximation = "boundingCube"
-                        vector3f physics:velocity = (3.7754795e-9, 3.041614e-10, -6.290364e-17)
                         quatf xformOp:orient = (-0.70710677, 1.4100806e-8, 1.7695129e-8, 0.70710677)
                         float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (0.24101771414279938, 0.31045764684677124, -2.6455053703244857e-9)
@@ -221,8 +209,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                 {
                     over "ToiletMain0001"
                     {
-                        vector3f physics:angularVelocity = (0, 0, 0)
-                        vector3f physics:velocity = (0, 0, 0)
                         quatf xformOp:orient = (1, 0, 0, 0)
                         float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (0, 5.635715893959059e-8, 5.830764848724357e-8)
@@ -231,8 +217,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
 
                     over "ToiletSeat"
                     {
-                        vector3f physics:angularVelocity = (0.23327743, -8.502274e-13, -5.5252157e-13)
-                        vector3f physics:velocity = (-9.889543e-16, -0.0007517059, -0.00017752532)
                         quatf xformOp:orient = (-0.6757405, 0.73713964, 1.0004498e-11, 8.640189e-12)
                         float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (2.384185791015625e-7, 0.24224025011062622, 0.1154596209526062)
@@ -241,8 +225,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
 
                     over "ToiletLid"
                     {
-                        vector3f physics:angularVelocity = (0.23333375, 6.448691e-12, 8.710253e-13)
-                        vector3f physics:velocity = (-1.2561372e-14, -0.00072868814, -0.00008453864)
                         quatf xformOp:orient = (-0.67574036, 0.73713976, 7.2248055e-11, 1.45518875e-11)
                         float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (0, 0.24224025011062622, 0.1154596209526062)
@@ -251,8 +233,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
 
                     over "ToiletMain"
                     {
-                        vector3f physics:angularVelocity = (0, 0, 0)
-                        vector3f physics:velocity = (0, 0, 0)
                         quatf xformOp:orient = (1, 0, 0, 0)
                         float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (0, -6.285213061119066e-8, -3.109931867584237e-8)
@@ -261,8 +241,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
 
                     over "ToiletKnob0001"
                     {
-                        vector3f physics:angularVelocity = (0, 0, 0)
-                        vector3f physics:velocity = (-5.8880046e-17, -1.2978226e-9, -4.3340767e-19)
                         quatf xformOp:orient = (1, -1.6970432e-10, 1.4301975e-10, 4.2146265e-8)
                         float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (0, 5.635715893959059e-8, 1.7751693803802482e-7)
@@ -271,8 +249,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
 
                     over "ToiletKnob"
                     {
-                        vector3f physics:angularVelocity = (0, 0, 0)
-                        vector3f physics:velocity = (-1.9154002e-17, -1.6100954e-9, -6.504888e-19)
                         quatf xformOp:orient = (1, -2.0396917e-10, -9.29775e-11, 7.884921e-8)
                         float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (0, 5.635715893959059e-8, -3.109931867584237e-8)
@@ -287,8 +263,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                 {
                     over "ToiletMain"
                     {
-                        vector3f physics:angularVelocity = (0, 0, 0)
-                        vector3f physics:velocity = (0, 0, 0)
                         quatf xformOp:orient = (1, 0, 0, 0)
                         float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (-8.48834744715532e-8, 5.0272710439003276e-8, 6.34247154795986e-10)
@@ -297,8 +271,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
 
                     over "ToiletKnob"
                     {
-                        vector3f physics:angularVelocity = (0, 0, 0)
-                        vector3f physics:velocity = (2.4191704e-15, -4.1826156e-16, -2.3748722e-8)
                         quatf xformOp:orient = (1, 5.3058162e-9, 5.362729e-8, 2.9507975e-8)
                         float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (-8.48834744715532e-8, 5.0272710439003276e-8, -0.0029830329585820436)
@@ -307,8 +279,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
 
                     over "ToiletKnob0001"
                     {
-                        vector3f physics:angularVelocity = (0, 0, 0)
-                        vector3f physics:velocity = (-2.6415832e-16, -9.603092e-19, 6.684638e-10)
                         quatf xformOp:orient = (1, -3.6858367e-8, 3.531699e-8, 7.661991e-9)
                         float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (-8.48834744715532e-8, 1.6948200709521188e-7, -0.000014572701729775872)
@@ -317,8 +287,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
 
                     over "ToiletLid"
                     {
-                        vector3f physics:angularVelocity = (3.6848674, 4.2017088e-11, -4.113276e-10)
-                        vector3f physics:velocity = (-3.0422366e-13, -0.011480048, -0.0026216519)
                         quatf xformOp:orient = (-0.6757604, 0.73712134, -7.958036e-12, -5.6621525e-17)
                         float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (-8.48834744715532e-8, 0.07839923352003098, 0.152207612991333)
@@ -327,8 +295,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
 
                     over "ToiletSeat"
                     {
-                        vector3f physics:angularVelocity = (-0.97929525, -9.980659e-12, 3.7686132e-11)
-                        vector3f physics:velocity = (1.8421321e-13, 0.0030711805, 0.00034450903)
                         quatf xformOp:orient = (-0.67600566, 0.73689646, -3.3878633e-11, -2.9103886e-11)
                         float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (-8.48834744715532e-8, 0.0784868523478508, 0.1509372591972351)
@@ -955,8 +921,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
             {
                 over "S_TrafficCone_01"
                 {
-                    vector3f physics:angularVelocity = (-0.008909154, -0.0026125936, 0.0005412582)
-                    vector3f physics:velocity = (-0.000032163818, 0.000057889636, -0.000015798949)
                     quatf xformOp:orient = (1, 9.297112e-8, 5.3293826e-7, 2.0319514e-7)
                     float3 xformOp:scale = (0.01, 0.01, 0.01)
                     double3 xformOp:translate = (2.011446952819824, -0.05940089002251625, -8.940696716308594e-8)
@@ -965,8 +929,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
 
                 over "S_TrafficCone_02"
                 {
-                    vector3f physics:angularVelocity = (-0.0058604525, 0.012070134, -0.002926192)
-                    vector3f physics:velocity = (-0.00007689002, 0.0000049322443, -0.000042208998)
                     quatf xformOp:orient = (1, -5.858075e-9, 6.039748e-7, -4.941538e-8)
                     float3 xformOp:scale = (0.01, 0.01, 0.01)
                     double3 xformOp:translate = (1.7070484161376953, 1.2816060781478882, -1.7881393432617188e-7)
@@ -976,8 +938,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
 
             over "PlasticPail_A02_PR_V_NVD_01"
             {
-                vector3f physics:angularVelocity = (-1.158153, 1.1145705, 0.14009471)
-                vector3f physics:velocity = (0.0020604185, 0.0020540343, -0.00016463558)
                 quatf xformOp:orient = (0.99979323, -0.019951973, 0.0038978106, 0.0004709605)
                 float3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (-2.2375686168670654, -0.609782338142395, -0.001474425196647644)
@@ -986,8 +946,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
 
             over "WarningSign_A01_PR_NVD_01"
             {
-                vector3f physics:angularVelocity = (0.043218143, -0.083163604, -0.00010680454)
-                vector3f physics:velocity = (-0.00030727198, -0.00015266998, -0.0000020859509)
                 quatf xformOp:orient = (0.041938428, 0.00018060218, 0.00010687936, 0.9991202)
                 float3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (-2.2395458221435547, -0.958996057510376, -2.9802322387695312e-8)
