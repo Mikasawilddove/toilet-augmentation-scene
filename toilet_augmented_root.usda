@@ -39,10 +39,6 @@
     metersPerUnit = 1
     startTimeCode = -1
     subLayers = [
-        @../../mock_czs/toilet_environment/lighting_broken.usda@,
-        @../../mock_czs/toilet_environment/lighting_cold.usda@,
-        @../../mock_czs/toilet_environment/lighting_warm.usda@,
-        @../../mock_czs/toilet_environment/lighting_dim.usda@,
         @../../mock_czs/toilet_environment/lighting_normal.usda@,
         @./layers/overrides.usda@,
         @./layers/lighting.usda@,
