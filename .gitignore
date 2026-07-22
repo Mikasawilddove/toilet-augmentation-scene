@@ -1,0 +1,8 @@
+# thumbs
+.thumbs/
+
+# temp
+/tmp/
+*.tmp
+*.swp
+*~
