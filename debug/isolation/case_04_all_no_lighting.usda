@@ -1,0 +1,16 @@
+#usda 1.0
+(
+    defaultPrim = "Root"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [
+        @../../scenes/real/shenxinfu/841837/start.usda@,
+        @../../layers/collision_fix.usda@,
+        @../../layers/clutter.usda@,
+        @../../layers/surface_physics.usda@,
+        @../../layers/visual_dirt.usda@,
+        @../../layers/lighting.usda@,
+        @../../layers/overrides.usda@,
+        @../../layers/metadata.usda@,
+    ]
+)
