@@ -1,0 +1,18 @@
+#usda 1.0
+(
+    defaultPrim = "Root"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = "Same as toilet_augmented_root but only ONE lighting layer (normal)"
+    subLayers = [
+        @../../../mock_czs/toilet_environment/lighting_normal.usda@,
+        @../../layers/overrides.usda@,
+        @../../layers/lighting.usda@,
+        @../../layers/visual_dirt.usda@,
+        @../../layers/collision_fix.usda@,
+        @../../../scenes/real/shenxinfu/841837/start.usda@,
+        @../../layers/clutter.usda@,
+        @../../layers/surface_physics.usda@,
+        @../../layers/metadata.usda@,
+    ]
+)
