@@ -39,7 +39,7 @@ Example:
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
             def Xform "Cluttr_static_01" (
-                prepend references = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Samples/Scene_Blox/Tutorial/obstacle_pile.usd@
+                prepend references = @/home/stardust/isaacsim/mjdata/assets/4.5/Isaac/Samples/Scene_Blox/Tutorial/obstacle_pile.usd@
             )
             {
                 quatf xformOp:orient = (0.70750785, 0, 0, 0.7067055)
@@ -128,7 +128,7 @@ Example:
 
             def "WarningSign_A01_PR_NVD_01" (
                 prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysxRigidBodyAPI", "PhysicsMassAPI"]
-                prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/DigitalTwin/Assets/Warehouse/Safety/Floor_Signs/Warning_A/WarningSign_A01_PR_NVD_01.usd@
+                prepend payload = @../assets/clutter/WarningSign_A01_PR_NVD_01.usd@
             )
             {
                 bool physics:kinematicEnabled = 0
@@ -156,7 +156,7 @@ Example:
 
             def "PlasticPail_A02_PR_V_NVD_01" (
                 prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysxRigidBodyAPI", "PhysicsMassAPI"]
-                prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/DigitalTwin/Assets/Warehouse/Storage/Pails/Plastic_A/PlasticPail_A02_PR_V_NVD_01.usd@
+                prepend payload = @../assets/clutter/PlasticPail_A02_PR_V_NVD_01.usd@
             )
             {
                 bool physics:kinematicEnabled = 0
