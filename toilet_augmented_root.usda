@@ -130,7 +130,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                         uniform token physics:approximation = "sdf"
                         bool physics:collisionEnabled = 1
                         quatf xformOp:orient = (1, 0, 0, 0)
-                        float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (8.743802126787159e-9, 8.789359240424233e-10, 4.887421667376657e-8)
                         token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                     }
@@ -145,7 +144,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                         uniform token physics:approximation = "convexHull"
                         bool physics:collisionEnabled = 1
                         quatf xformOp:orient = (0.7071068, 6.118627e-8, -5.465605e-8, 0.7071067)
-                        float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (-0.3854947090148926, 0.40212902426719666, 4.0650209598425135e-7)
                         token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                     }
@@ -159,7 +157,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                     over "Static"
                     {
                         quatf xformOp:orient = (1, 0, 0, 0)
-                        float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (3.382765054702759, 0.9547650218009949, -1.1764999628067017)
                         token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                     }
@@ -167,7 +164,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                     over "A06865e7a93064541911395c3271e1c34"
                     {
                         quatf xformOp:orient = (0.7071068, 2.29129e-8, -1.0422827e-9, -0.7071067)
-                        float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (1.396533727645874, -3.705645799636841, -1.176499366760254)
                         token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                     }
@@ -185,7 +181,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                         uniform token physics:approximation = "sdf"
                         bool physics:collisionEnabled = 1
                         quatf xformOp:orient = (1, 0, 0, 0)
-                        float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (-1.0712722797734386e-7, 9.717897597738556e-10, -2.6455053703244857e-9)
                         token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                     }
@@ -196,7 +191,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                     {
                         uniform token physics:approximation = "boundingCube"
                         quatf xformOp:orient = (-0.70710677, 1.4100806e-8, 1.7695129e-8, 0.70710677)
-                        float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (0.24101771414279938, 0.31045764684677124, -2.6455053703244857e-9)
                         token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                     }
@@ -210,7 +204,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                     over "ToiletMain0001"
                     {
                         quatf xformOp:orient = (1, 0, 0, 0)
-                        float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (0, 5.635715893959059e-8, 5.830764848724357e-8)
                         token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                     }
@@ -218,7 +211,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                     over "ToiletSeat"
                     {
                         quatf xformOp:orient = (-0.6757405, 0.73713964, 1.0004498e-11, 8.640189e-12)
-                        float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (2.384185791015625e-7, 0.24224025011062622, 0.1154596209526062)
                         token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                     }
@@ -226,7 +218,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                     over "ToiletLid"
                     {
                         quatf xformOp:orient = (-0.67574036, 0.73713976, 7.2248055e-11, 1.45518875e-11)
-                        float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (0, 0.24224025011062622, 0.1154596209526062)
                         token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                     }
@@ -234,7 +225,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                     over "ToiletMain"
                     {
                         quatf xformOp:orient = (1, 0, 0, 0)
-                        float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (0, -6.285213061119066e-8, -3.109931867584237e-8)
                         token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                     }
@@ -242,7 +232,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                     over "ToiletKnob0001"
                     {
                         quatf xformOp:orient = (1, -1.6970432e-10, 1.4301975e-10, 4.2146265e-8)
-                        float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (0, 5.635715893959059e-8, 1.7751693803802482e-7)
                         token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                     }
@@ -250,7 +239,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                     over "ToiletKnob"
                     {
                         quatf xformOp:orient = (1, -2.0396917e-10, -9.29775e-11, 7.884921e-8)
-                        float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (0, 5.635715893959059e-8, -3.109931867584237e-8)
                         token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                     }
@@ -264,7 +252,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                     over "ToiletMain"
                     {
                         quatf xformOp:orient = (1, 0, 0, 0)
-                        float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (-8.48834744715532e-8, 5.0272710439003276e-8, 6.34247154795986e-10)
                         token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                     }
@@ -272,7 +259,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                     over "ToiletKnob"
                     {
                         quatf xformOp:orient = (1, 5.3058162e-9, 5.362729e-8, 2.9507975e-8)
-                        float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (-8.48834744715532e-8, 5.0272710439003276e-8, -0.0029830329585820436)
                         token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                     }
@@ -280,7 +266,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                     over "ToiletKnob0001"
                     {
                         quatf xformOp:orient = (1, -3.6858367e-8, 3.531699e-8, 7.661991e-9)
-                        float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (-8.48834744715532e-8, 1.6948200709521188e-7, -0.000014572701729775872)
                         token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                     }
@@ -288,7 +273,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                     over "ToiletLid"
                     {
                         quatf xformOp:orient = (-0.6757604, 0.73712134, -7.958036e-12, -5.6621525e-17)
-                        float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (-8.48834744715532e-8, 0.07839923352003098, 0.152207612991333)
                         token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                     }
@@ -296,7 +280,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                     over "ToiletSeat"
                     {
                         quatf xformOp:orient = (-0.67600566, 0.73689646, -3.3878633e-11, -2.9103886e-11)
-                        float3 xformOp:scale = (1, 1, 1)
                         double3 xformOp:translate = (-8.48834744715532e-8, 0.0784868523478508, 0.1509372591972351)
                         token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                     }
@@ -527,7 +510,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                 )
                 uniform token subdivisionScheme = "none"
                 quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (-2.468061917637998, 1.3978497656553934, 0.005)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
             }
@@ -551,7 +533,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                 )
                 uniform token subdivisionScheme = "none"
                 quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (1.7865301823033939, -0.7125624320136889, 0.005)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
             }
@@ -837,7 +818,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                 )
                 uniform token subdivisionScheme = "none"
                 quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (-1.6141660484193976, -0.9892686892609547, 0.005)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
             }
@@ -861,7 +841,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                 )
                 uniform token subdivisionScheme = "none"
                 quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (2.8788013875759644, 0.35939056634037503, 0.005)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
             }
@@ -885,7 +864,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                 )
                 uniform token subdivisionScheme = "none"
                 quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (-0.5272637500874695, -0.6034723697112088, 0.005)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
             }
@@ -909,7 +887,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                 )
                 uniform token subdivisionScheme = "none"
                 quatd xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (-1.6141660484193976, -0.17740853472197227, 0.005)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
             }
@@ -922,7 +899,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                 over "S_TrafficCone_01"
                 {
                     quatf xformOp:orient = (1, 9.297112e-8, 5.3293826e-7, 2.0319514e-7)
-                    float3 xformOp:scale = (0.01, 0.01, 0.01)
                     double3 xformOp:translate = (2.011446952819824, -0.05940089002251625, -8.940696716308594e-8)
                     token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                 }
@@ -930,7 +906,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
                 over "S_TrafficCone_02"
                 {
                     quatf xformOp:orient = (1, -5.858075e-9, 6.039748e-7, -4.941538e-8)
-                    float3 xformOp:scale = (0.01, 0.01, 0.01)
                     double3 xformOp:translate = (1.7070484161376953, 1.2816060781478882, -1.7881393432617188e-7)
                     token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                 }
@@ -939,7 +914,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
             over "PlasticPail_A02_PR_V_NVD_01"
             {
                 quatf xformOp:orient = (0.99979323, -0.019951973, 0.0038978106, 0.0004709605)
-                float3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (-2.2375686168670654, -0.609782338142395, -0.001474425196647644)
                 token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:scale:unitsResolve"]
             }
@@ -947,7 +921,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
             over "WarningSign_A01_PR_NVD_01"
             {
                 quatf xformOp:orient = (0.041938428, 0.00018060218, 0.00010687936, 0.9991202)
-                float3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (-2.2395458221435547, -0.958996057510376, -2.9802322387695312e-8)
                 token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:scale:unitsResolve"]
             }
@@ -968,7 +941,6 @@ Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
         )
         uniform token subdivisionScheme = "none"
         quatd xformOp:orient = (1, 0, 0, 0)
-        double3 xformOp:scale = (1, 1, 1)
         double3 xformOp:translate = (0, 0, 0)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
     }
