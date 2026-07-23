@@ -1,0 +1,948 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            dictionary Front = {
+                double3 position = (5, 0, 0)
+                double radius = 5
+            }
+            dictionary Perspective = {
+                double3 position = (-0.5699950358907319, -0.02320900603552372, 2.483299182818493)
+                double3 target = (-1.3638978852291124, -1.4370111611320597, -2.672257882854962)
+            }
+            dictionary Right = {
+                double3 position = (0, -5, 0)
+                double radius = 5
+            }
+            dictionary Top = {
+                double3 position = (0, 0, 5)
+                double radius = 5
+            }
+            string boundCamera = "/OmniverseKit_Persp"
+        }
+        dictionary metricsAssembler = {
+            dictionary "/Root/Augmentation_01/Clutter/PlasticPail_A02_PR_V_NVD_01" = {
+            }
+            dictionary "/Root/Augmentation_01/Clutter/WarningSign_A01_PR_NVD_01" = {
+            }
+            int version = 1
+        }
+        dictionary omni_layer = {
+            string authoring_layer = "/home/stardust/isaacsim/toilet_augmentation_work/layers/visual_dirt.usda"
+        }
+        int refinementOverrideImplVersion = 0
+        dictionary renderSettings = {
+        }
+    }
+    defaultPrim = "Root"
+    endTimeCode = 0
+    metersPerUnit = 1
+    startTimeCode = -1
+    subLayers = [
+        @../../mock_czs/toilet_environment/lighting_normal.usda@,
+        @./layers/overrides.usda@,
+        @./layers/lighting.usda@,
+        @./layers/visual_dirt.usda@,
+        @/home/stardust/isaacsim/toilet_augmentation_work/layers/collision_fix.usda@,
+        @../scenes/real/shenxinfu/841837/start.usda@,
+        @./layers/clutter.usda@,
+        @./layers/surface_physics.usda@,
+        @./layers/metadata.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "Root"
+{
+    over "Augmentation" (
+        doc = """Root scope for all augmentation content.
+Mute this scope to return to the pristine original scene."""
+    )
+    {
+        over "Clutter" (
+            doc = """Static and interactive clutter objects.
+Each object MUST have PhysicsCollisionAPI for robot collision.
+Examples: bins, boxes, cabinets, paper waste, cleaning tools.
+Layer: layers/clutter.usda"""
+        )
+        {
+        }
+
+        over "SurfaceZones" (
+            doc = """Local surface physics override zones.
+Define areas with modified friction/restitution.
+Each zone is a thin box/plane with PhysicsMaterialAPI.
+Must NOT block the robot — use contact-reporting only.
+Layer: layers/surface_physics.usda"""
+        )
+        {
+        }
+
+        over "VisualDirt" (
+            doc = """Visual-only dirt, stains, and wear decals.
+NO PhysicsCollisionAPI — purely cosmetic.
+Must not affect robot navigation or Guard behavior.
+Layer: layers/visual_dirt.usda"""
+        )
+        {
+        }
+
+        over "Lights" (
+            doc = """Additional lighting, environment map overrides.
+Must not delete or override original ceiling lights.
+Layer: layers/lighting.usda"""
+        )
+        {
+        }
+
+        over "Background" (
+            doc = """Background scenery, sky, distant geometry.
+No collision, purely visual.
+Layer: layers/lighting.usda"""
+        )
+        {
+        }
+
+        over "Materials" (
+            doc = """Material overrides for the original scene.
+Use UsdPreviewSurface as fallback for unresolved MDL.
+Layer: layers/overrides.usda (glass fix) or dedicated materials layer."""
+        )
+        {
+        }
+    }
+
+    over "Meshes"
+    {
+        over "Assets"
+        {
+            over "Door_YS3UEUZVAJ2V4PTUKU888888_mdynP"
+            {
+                over "Geom"
+                {
+                    over "DoorFrame" (
+                        prepend apiSchemas = ["MaterialBindingAPI", "PhysxTriangleMeshCollisionAPI", "PhysxConvexHullCollisionAPI", "PhysxSDFMeshCollisionAPI"]
+                    )
+                    {
+                        rel material:binding = </Root/Meshes/Assets/Door_0000/Materials/MI_650ff3d1e7e5280001ddda1c> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        uniform token physics:approximation = "sdf"
+                        bool physics:collisionEnabled = 1
+                        quatf xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:translate = (8.743802126787159e-9, 8.789359240424233e-10, 4.887421667376657e-8)
+                        token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    over "Door" (
+                        prepend apiSchemas = ["MaterialBindingAPI", "PhysxConvexHullCollisionAPI"]
+                    )
+                    {
+                        rel material:binding = </Root/Meshes/Assets/Door_0000/Materials/MI_650ff3d1e7e5280001ddda1c> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        uniform token physics:approximation = "convexHull"
+                        bool physics:collisionEnabled = 1
+                        quatf xformOp:orient = (0.7071068, 6.118627e-8, -5.465605e-8, 0.7071067)
+                        double3 xformOp:translate = (-0.3854947090148926, 0.40212902426719666, 4.0650209598425135e-7)
+                        token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+                }
+            }
+
+            over "Door_0000"
+            {
+                over "Geom"
+                {
+                    over "Static"
+                    {
+                        quatf xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:translate = (3.382765054702759, 0.9547650218009949, -1.1764999628067017)
+                        token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    over "A06865e7a93064541911395c3271e1c34"
+                    {
+                        quatf xformOp:orient = (0.7071068, 2.29129e-8, -1.0422827e-9, -0.7071067)
+                        double3 xformOp:translate = (1.396533727645874, -3.705645799636841, -1.176499366760254)
+                        token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+                }
+            }
+
+            over "Door_YS2HVXZVALGD2PTUJQ888888_7qcYe"
+            {
+                over "Geom"
+                {
+                    over "Door_Frame" (
+                        prepend apiSchemas = ["PhysxTriangleMeshCollisionAPI", "PhysxSDFMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "sdf"
+                        bool physics:collisionEnabled = 1
+                        quatf xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:translate = (-1.0712722797734386e-7, 9.717897597738556e-10, -2.6455053703244857e-9)
+                        token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    over "Door" (
+                        prepend apiSchemas = ["PhysxSDFMeshCollisionAPI", "PhysxConvexHullCollisionAPI", "PhysxConvexDecompositionCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "boundingCube"
+                        quatf xformOp:orient = (-0.70710677, 1.4100806e-8, 1.7695129e-8, 0.70710677)
+                        double3 xformOp:translate = (0.24101771414279938, 0.31045764684677124, -2.6455053703244857e-9)
+                        token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+                }
+            }
+
+            over "Toilet_YREQ63RVAJ2SUPTULA888888_YlDCP"
+            {
+                over "Geom"
+                {
+                    over "ToiletMain0001"
+                    {
+                        quatf xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:translate = (0, 5.635715893959059e-8, 5.830764848724357e-8)
+                        token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    over "ToiletSeat"
+                    {
+                        quatf xformOp:orient = (-0.6757405, 0.73713964, 1.0004498e-11, 8.640189e-12)
+                        double3 xformOp:translate = (2.384185791015625e-7, 0.24224025011062622, 0.1154596209526062)
+                        token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    over "ToiletLid"
+                    {
+                        quatf xformOp:orient = (-0.67574036, 0.73713976, 7.2248055e-11, 1.45518875e-11)
+                        double3 xformOp:translate = (0, 0.24224025011062622, 0.1154596209526062)
+                        token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    over "ToiletMain"
+                    {
+                        quatf xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:translate = (0, -6.285213061119066e-8, -3.109931867584237e-8)
+                        token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    over "ToiletKnob0001"
+                    {
+                        quatf xformOp:orient = (1, -1.6970432e-10, 1.4301975e-10, 4.2146265e-8)
+                        double3 xformOp:translate = (0, 5.635715893959059e-8, 1.7751693803802482e-7)
+                        token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    over "ToiletKnob"
+                    {
+                        quatf xformOp:orient = (1, -2.0396917e-10, -9.29775e-11, 7.884921e-8)
+                        double3 xformOp:translate = (0, 5.635715893959059e-8, -3.109931867584237e-8)
+                        token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+                }
+            }
+
+            over "Toilet_YREQ6BBVAI7FMPTUJQ888888_KIiuW"
+            {
+                over "Geom"
+                {
+                    over "ToiletMain"
+                    {
+                        quatf xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:translate = (-8.48834744715532e-8, 5.0272710439003276e-8, 6.34247154795986e-10)
+                        token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    over "ToiletKnob"
+                    {
+                        quatf xformOp:orient = (1, 5.3058162e-9, 5.362729e-8, 2.9507975e-8)
+                        double3 xformOp:translate = (-8.48834744715532e-8, 5.0272710439003276e-8, -0.0029830329585820436)
+                        token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    over "ToiletKnob0001"
+                    {
+                        quatf xformOp:orient = (1, -3.6858367e-8, 3.531699e-8, 7.661991e-9)
+                        double3 xformOp:translate = (-8.48834744715532e-8, 1.6948200709521188e-7, -0.000014572701729775872)
+                        token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    over "ToiletLid"
+                    {
+                        quatf xformOp:orient = (-0.6757604, 0.73712134, -7.958036e-12, -5.6621525e-17)
+                        double3 xformOp:translate = (-8.48834744715532e-8, 0.07839923352003098, 0.152207612991333)
+                        token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    over "ToiletSeat"
+                    {
+                        quatf xformOp:orient = (-0.67600566, 0.73689646, -3.3878633e-11, -2.9103886e-11)
+                        double3 xformOp:translate = (-8.48834744715532e-8, 0.0784868523478508, 0.1509372591972351)
+                        token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+                }
+            }
+        }
+
+        over "Base"
+        {
+            over "Wall_0000"
+            {
+                over "Geom"
+                {
+                    over "A254" (
+                        prepend apiSchemas = ["PhysicsMeshCollisionAPI", "PhysxConvexHullCollisionAPI", "PhysxTriangleMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+        }
+    }
+
+    over "Looks" (
+        active = true
+    )
+    {
+        over "OmniPBR" (
+            active = false
+        )
+        {
+        }
+
+        over "OmniSurface" (
+            active = false
+        )
+        {
+        }
+
+        over "OmniGlass" (
+            active = false
+        )
+        {
+        }
+
+        def Material "water" (
+            active = false
+        )
+        {
+            token outputs:mdl:displacement.connect = </Root/Augmentation_01/dirt/Looks/water/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </Root/Augmentation_01/dirt/Looks/water/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </Root/Augmentation_01/dirt/Looks/water/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                asset inputs:diffuse_texture = @../../mock_czs/water_dirt.png@ (
+                    colorSpace = "auto"
+                )
+                bool inputs:enable_opacity = 1
+                bool inputs:enable_opacity_texture = 1
+                int inputs:opacity_mode = 0
+                asset inputs:opacity_texture = @../../mock_czs/water_dirt.png@ (
+                    colorSpace = "raw"
+                )
+                float inputs:opacity_threshold = 0
+                float inputs:reflection_roughness_constant = 0.38
+                token outputs:out (
+                    renderType = "material"
+                )
+            }
+        }
+
+        def Material "oil" (
+            active = false
+        )
+        {
+            token outputs:mdl:displacement.connect = </Root/Augmentation_01/dirt/Looks/oil/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </Root/Augmentation_01/dirt/Looks/oil/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </Root/Augmentation_01/dirt/Looks/oil/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                color3f inputs:diffuse_color_constant = (1, 0.99999, 0.99999)
+                asset inputs:diffuse_texture = @../../mock_czs/oil_dirt.png@ (
+                    colorSpace = "auto"
+                )
+                color3f inputs:diffuse_tint = (1, 0.99999, 1)
+                bool inputs:enable_opacity = 1
+                bool inputs:enable_opacity_texture = 1
+                float inputs:opacity_constant = 1
+                int inputs:opacity_mode = 0
+                asset inputs:opacity_texture = @../../mock_czs/oil_dirt.png@ (
+                    colorSpace = "raw"
+                )
+                token outputs:out (
+                    renderType = "material"
+                )
+            }
+        }
+
+        def Material "Water"
+        {
+            token outputs:mdl:displacement.connect = </Root/Looks/Water/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </Root/Looks/Water/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </Root/Looks/Water/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @https://omniverse-content-production.s3.us-west-2.amazonaws.com/Materials/2023_1/Base/Natural/Water.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "Water"
+                token outputs:out (
+                    renderType = "material"
+                )
+            }
+        }
+
+        def Material "Water_Pool_Clear_Blue"
+        {
+            token outputs:mdl:displacement.connect = </Root/Looks/Water_Pool_Clear_Blue/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </Root/Looks/Water_Pool_Clear_Blue/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </Root/Looks/Water_Pool_Clear_Blue/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @https://omniverse-content-production.s3.us-west-2.amazonaws.com/Materials/2023_1/vMaterials_2/Liquids/Water_Blue_Ocean_Perlinwaves.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "Water_Pool_Clear_Blue"
+                token outputs:out (
+                    renderType = "material"
+                )
+            }
+        }
+    }
+
+    over "Augmentation_01"
+    {
+        over "dirt" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </Root/Augmentation_01/dirt/Looks/OmniPBR> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+
+            over "Look" (
+                active = false
+            )
+            {
+                def Material "water"
+                {
+                    token outputs:mdl:displacement.connect = </Root/Augmentation_01/dirt/Look/water/Shader.outputs:out>
+                    token outputs:mdl:surface.connect = </Root/Augmentation_01/dirt/Look/water/Shader.outputs:out>
+                    token outputs:mdl:volume.connect = </Root/Augmentation_01/dirt/Look/water/Shader.outputs:out>
+
+                    def Shader "Shader"
+                    {
+                        uniform token info:implementationSource = "sourceAsset"
+                        uniform asset info:mdl:sourceAsset = @../../Downloads/isaac-sim-standalone-4.5.0-linux-x86_64/kit/mdl/core/Base/OmniPBR.mdl@
+                        uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                        token outputs:out (
+                            renderType = "material"
+                        )
+                    }
+                }
+
+                def Material "oil"
+                {
+                    token outputs:mdl:displacement.connect = </Root/Augmentation_01/dirt/Look/oil/Shader.outputs:out>
+                    token outputs:mdl:surface.connect = </Root/Augmentation_01/dirt/Look/oil/Shader.outputs:out>
+                    token outputs:mdl:volume.connect = </Root/Augmentation_01/dirt/Look/oil/Shader.outputs:out>
+
+                    def Shader "Shader"
+                    {
+                        uniform token info:implementationSource = "sourceAsset"
+                        uniform asset info:mdl:sourceAsset = @../../Downloads/isaac-sim-standalone-4.5.0-linux-x86_64/kit/mdl/core/Base/OmniPBR.mdl@
+                        uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                        token outputs:out (
+                            renderType = "material"
+                        )
+                    }
+                }
+            }
+
+            over "Plane" (
+                active = false
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </Root/Augmentation_01/dirt/Look/water> (
+                    bindMaterialAs = "weakerThanDescendants"
+                )
+            }
+
+            over "Plane_01" (
+                active = false
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </Root/Augmentation_01/dirt/Look/oil> (
+                    bindMaterialAs = "weakerThanDescendants"
+                )
+            }
+
+            def Mesh "water_dirt" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, 0), (0.5, 0.5, 0)]
+                int[] faceVertexCounts = [4]
+                int[] faceVertexIndices = [0, 1, 3, 2]
+                rel material:binding = </Root/Augmentation_01/dirt/Looks/water> (
+                    bindMaterialAs = "weakerThanDescendants"
+                )
+                normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                point3f[] points = [(-0.5, -0.5, 0), (0.5, -0.5, 0), (-0.5, 0.5, 0), (0.5, 0.5, 0)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:translate = (-2.468061917637998, 1.3978497656553934, 0.005)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Mesh "oil_dirt" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, 0), (0.5, 0.5, 0)]
+                int[] faceVertexCounts = [4]
+                int[] faceVertexIndices = [0, 1, 3, 2]
+                rel material:binding = </Root/Augmentation_01/dirt/Looks/oil> (
+                    bindMaterialAs = "weakerThanDescendants"
+                )
+                normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                point3f[] points = [(-0.5, -0.5, 0), (0.5, -0.5, 0), (-0.5, 0.5, 0), (0.5, 0.5, 0)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:translate = (1.7865301823033939, -0.7125624320136889, 0.005)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Scope "Looks" (
+                active = true
+            )
+            {
+                def Material "OmniPBR" (
+                    active = false
+                )
+                {
+                    token outputs:mdl:displacement.connect = </Root/Augmentation_01/dirt/Looks/OmniPBR/Shader.outputs:out>
+                    token outputs:mdl:surface.connect = </Root/Augmentation_01/dirt/Looks/OmniPBR/Shader.outputs:out>
+                    token outputs:mdl:volume.connect = </Root/Augmentation_01/dirt/Looks/OmniPBR/Shader.outputs:out>
+                    custom uniform bool paused = 0 (
+                        customData = {
+                            bool nonpersistant = 1
+                        }
+                        hidden = true
+                    )
+
+                    def Shader "Shader"
+                    {
+                        uniform token info:implementationSource = "sourceAsset"
+                        uniform asset info:mdl:sourceAsset = @../../Downloads/isaac-sim-standalone-4.5.0-linux-x86_64/kit/mdl/core/Base/OmniPBR.mdl@
+                        uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                        token outputs:out (
+                            renderType = "material"
+                        )
+                    }
+                }
+
+                def Material "OmniGlass" (
+                    active = false
+                )
+                {
+                    custom uniform bool paused = 0 (
+                        customData = {
+                            bool nonpersistant = 1
+                        }
+                        hidden = true
+                    )
+                }
+
+                def Material "water"
+                {
+                    token outputs:mdl:displacement.connect = </Root/Augmentation_01/dirt/Looks/water/Shader.outputs:out>
+                    token outputs:mdl:surface.connect = </Root/Augmentation_01/dirt/Looks/water/Shader.outputs:out>
+                    token outputs:mdl:volume.connect = </Root/Augmentation_01/dirt/Looks/water/Shader.outputs:out>
+                    custom uniform bool paused = 0 (
+                        customData = {
+                            bool nonpersistant = 1
+                        }
+                        hidden = true
+                    )
+
+                    def Shader "Shader"
+                    {
+                        uniform token info:implementationSource = "sourceAsset"
+                        uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                        uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                        float inputs:albedo_add = 0.01
+                        float inputs:albedo_brightness = 1
+                        float inputs:albedo_desaturation = 0
+                        color3f inputs:diffuse_color_constant = (0.99999, 0.99999225, 1)
+                        asset inputs:diffuse_texture = @../../mock_czs/water_dirt.png@ (
+                            colorSpace = "auto"
+                        )
+                        color3f inputs:diffuse_tint = (0.26150984, 0.26254827, 0.25342497)
+                        bool inputs:enable_opacity = 1
+                        bool inputs:enable_opacity_texture = 1
+                        int inputs:opacity_mode = 0
+                        asset inputs:opacity_texture = @../../mock_czs/water_dirt.png@ (
+                            colorSpace = "raw"
+                        )
+                        float inputs:opacity_threshold = 0
+                        float inputs:reflection_roughness_constant = 0.38
+                        token outputs:out (
+                            renderType = "material"
+                        )
+                    }
+                }
+
+                def Material "oil"
+                {
+                    token outputs:mdl:displacement.connect = </Root/Augmentation_01/dirt/Looks/oil/Shader.outputs:out>
+                    token outputs:mdl:surface.connect = </Root/Augmentation_01/dirt/Looks/oil/Shader.outputs:out>
+                    token outputs:mdl:volume.connect = </Root/Augmentation_01/dirt/Looks/oil/Shader.outputs:out>
+                    custom uniform bool paused = 0 (
+                        customData = {
+                            bool nonpersistant = 1
+                        }
+                        hidden = true
+                    )
+
+                    def Shader "Shader"
+                    {
+                        uniform token info:implementationSource = "sourceAsset"
+                        uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                        uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                        float inputs:albedo_add = -0.01
+                        float inputs:albedo_brightness = 0.96999997
+                        float inputs:albedo_desaturation = 0
+                        color3f inputs:diffuse_color_constant = (1, 0.99999, 0.99999)
+                        asset inputs:diffuse_texture = @../../mock_czs/oil_dirt.png@ (
+                            colorSpace = "auto"
+                        )
+                        color3f inputs:diffuse_tint = (0.8571364, 0.85714287, 0.8571343)
+                        bool inputs:enable_opacity = 1
+                        bool inputs:enable_opacity_texture = 1
+                        float inputs:opacity_constant = 0
+                        int inputs:opacity_mode = 0
+                        asset inputs:opacity_texture = @../../mock_czs/oil_dirt.png@ (
+                            colorSpace = "raw"
+                        )
+                        float inputs:opacity_threshold = 0
+                        float inputs:reflection_roughness_constant = 0.13
+                        token outputs:out (
+                            renderType = "material"
+                        )
+                    }
+                }
+
+                def Material "OmniSurface" (
+                    active = false
+                )
+                {
+                }
+
+                def Material "water_clean"
+                {
+                    token outputs:mdl:displacement.connect = </Root/Augmentation_01/dirt/Looks/water_clean/Shader.outputs:out>
+                    token outputs:mdl:surface.connect = </Root/Augmentation_01/dirt/Looks/water_clean/Shader.outputs:out>
+                    token outputs:mdl:volume.connect = </Root/Augmentation_01/dirt/Looks/water_clean/Shader.outputs:out>
+                    custom uniform bool paused = 0 (
+                        customData = {
+                            bool nonpersistant = 1
+                        }
+                        hidden = true
+                    )
+
+                    def Shader "Shader"
+                    {
+                        uniform token info:implementationSource = "sourceAsset"
+                        uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                        uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                        float inputs:albedo_add = 0
+                        float inputs:albedo_brightness = 1
+                        float inputs:albedo_desaturation = 0
+                        color3f inputs:diffuse_color_constant = (1, 0.99999, 0.99999)
+                        asset inputs:diffuse_texture = @../../mock_czs/clean_water.png@ (
+                            colorSpace = "auto"
+                        )
+                        color3f inputs:diffuse_tint = (0.79922783, 0.79921985, 0.79921985)
+                        bool inputs:enable_opacity = 1
+                        bool inputs:enable_opacity_texture = 1
+                        bool inputs:enable_ORM_texture = 0
+                        float inputs:metallic_constant = 0
+                        float inputs:metallic_texture_influence = 0
+                        float inputs:opacity_constant = 1
+                        int inputs:opacity_mode = 0
+                        asset inputs:opacity_texture = @../../mock_czs/clean_water.png@ (
+                            colorSpace = "raw"
+                        )
+                        float inputs:opacity_threshold = 0.25
+                        float inputs:reflection_roughness_constant = 0.12
+                        float inputs:reflection_roughness_texture_influence = 0
+                        float inputs:specular_level = 0.5
+                        token outputs:out (
+                            renderType = "material"
+                        )
+                    }
+                }
+
+                def Material "water_dirt"
+                {
+                    token outputs:mdl:displacement.connect = </Root/Augmentation_01/dirt/Looks/water_dirt/Shader.outputs:out>
+                    token outputs:mdl:surface.connect = </Root/Augmentation_01/dirt/Looks/water_dirt/Shader.outputs:out>
+                    token outputs:mdl:volume.connect = </Root/Augmentation_01/dirt/Looks/water_dirt/Shader.outputs:out>
+                    custom uniform bool paused = 0 (
+                        customData = {
+                            bool nonpersistant = 1
+                        }
+                        hidden = true
+                    )
+
+                    def Shader "Shader"
+                    {
+                        uniform token info:implementationSource = "sourceAsset"
+                        uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                        uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                        float inputs:albedo_add = 0
+                        float inputs:albedo_brightness = 1
+                        float inputs:albedo_desaturation = 1
+                        color3f inputs:diffuse_color_constant = (1, 0.99999, 0.99999)
+                        asset inputs:diffuse_texture = @../../mock_czs/dirt_stain.png@ (
+                            colorSpace = "auto"
+                        )
+                        color3f inputs:diffuse_tint = (0.9999959, 0.99999, 1)
+                        bool inputs:enable_opacity = 1
+                        bool inputs:enable_opacity_texture = 1
+                        bool inputs:enable_ORM_texture = 0
+                        float inputs:metallic_constant = 0
+                        float inputs:metallic_texture_influence = 0
+                        float inputs:opacity_constant = 1
+                        int inputs:opacity_mode = 0
+                        asset inputs:opacity_texture = @../../mock_czs/dirt_stain.png@ (
+                            colorSpace = "raw"
+                        )
+                        float inputs:opacity_threshold = 0
+                        float inputs:reflection_roughness_constant = 0.21
+                        float inputs:reflection_roughness_texture_influence = 0
+                        float inputs:specular_level = 0
+                        token outputs:out (
+                            renderType = "material"
+                        )
+                    }
+                }
+
+                def Material "water_ink"
+                {
+                    token outputs:mdl:displacement.connect = </Root/Augmentation_01/dirt/Looks/water_ink/Shader.outputs:out>
+                    token outputs:mdl:surface.connect = </Root/Augmentation_01/dirt/Looks/water_ink/Shader.outputs:out>
+                    token outputs:mdl:volume.connect = </Root/Augmentation_01/dirt/Looks/water_ink/Shader.outputs:out>
+                    custom uniform bool paused = 0 (
+                        customData = {
+                            bool nonpersistant = 1
+                        }
+                        hidden = true
+                    )
+
+                    def Shader "Shader"
+                    {
+                        uniform token info:implementationSource = "sourceAsset"
+                        uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                        uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                        float inputs:albedo_add = -0.22
+                        float inputs:albedo_brightness = 1
+                        float inputs:albedo_desaturation = 1
+                        color3f inputs:diffuse_color_constant = (1, 0.99999, 0.99999)
+                        asset inputs:diffuse_texture = @../../mock_czs/dirt_stain.png@ (
+                            colorSpace = "auto"
+                        )
+                        color3f inputs:diffuse_tint = (0.79922783, 0.79921985, 0.79921985)
+                        bool inputs:enable_opacity = 1
+                        bool inputs:enable_opacity_texture = 1
+                        bool inputs:enable_ORM_texture = 0
+                        float inputs:metallic_constant = 0
+                        float inputs:metallic_texture_influence = 0
+                        float inputs:opacity_constant = 1
+                        int inputs:opacity_mode = 0
+                        asset inputs:opacity_texture = @../../mock_czs/dirt_stain.png@ (
+                            colorSpace = "raw"
+                        )
+                        float inputs:opacity_threshold = 0.25
+                        float inputs:reflection_roughness_constant = 0.12
+                        float inputs:reflection_roughness_texture_influence = 0
+                        float inputs:specular_level = 0.5
+                        token outputs:out (
+                            renderType = "material"
+                        )
+                    }
+                }
+            }
+
+            def Mesh "clean_water" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, 0), (0.5, 0.5, 0)]
+                int[] faceVertexCounts = [4]
+                int[] faceVertexIndices = [0, 1, 3, 2]
+                rel material:binding = </Root/Augmentation_01/dirt/Looks/water_clean> (
+                    bindMaterialAs = "weakerThanDescendants"
+                )
+                normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                point3f[] points = [(-0.5, -0.5, 0), (0.5, -0.5, 0), (-0.5, 0.5, 0), (0.5, 0.5, 0)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:translate = (-1.6141660484193976, -0.9892686892609547, 0.005)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Mesh "clean_water_02" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, 0), (0.5, 0.5, 0)]
+                int[] faceVertexCounts = [4]
+                int[] faceVertexIndices = [0, 1, 3, 2]
+                rel material:binding = </Root/Augmentation_01/dirt/Looks/water_clean> (
+                    bindMaterialAs = "weakerThanDescendants"
+                )
+                normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                point3f[] points = [(-0.5, -0.5, 0), (0.5, -0.5, 0), (-0.5, 0.5, 0), (0.5, 0.5, 0)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:translate = (2.8788013875759644, 0.35939056634037503, 0.005)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Mesh "dirt_water_01" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, 0), (0.5, 0.5, 0)]
+                int[] faceVertexCounts = [4]
+                int[] faceVertexIndices = [0, 1, 3, 2]
+                rel material:binding = </Root/Augmentation_01/dirt/Looks/water_dirt> (
+                    bindMaterialAs = "weakerThanDescendants"
+                )
+                normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                point3f[] points = [(-0.5, -0.5, 0), (0.5, -0.5, 0), (-0.5, 0.5, 0), (0.5, 0.5, 0)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:translate = (-0.5272637500874695, -0.6034723697112088, 0.005)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Mesh "ink_water" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, 0), (0.5, 0.5, 0)]
+                int[] faceVertexCounts = [4]
+                int[] faceVertexIndices = [0, 1, 3, 2]
+                rel material:binding = </Root/Augmentation_01/dirt/Looks/water_ink> (
+                    bindMaterialAs = "weakerThanDescendants"
+                )
+                normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                point3f[] points = [(-0.5, -0.5, 0), (0.5, -0.5, 0), (-0.5, 0.5, 0), (0.5, 0.5, 0)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:translate = (-1.6141660484193976, -0.17740853472197227, 0.005)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+        }
+
+        over "Clutter"
+        {
+            over "Cluttr_static_01"
+            {
+                over "S_TrafficCone_01"
+                {
+                    quatf xformOp:orient = (1, 9.297112e-8, 5.3293826e-7, 2.0319514e-7)
+                    double3 xformOp:translate = (2.011446952819824, -0.05940089002251625, -8.940696716308594e-8)
+                    token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                over "S_TrafficCone_02"
+                {
+                    quatf xformOp:orient = (1, -5.858075e-9, 6.039748e-7, -4.941538e-8)
+                    double3 xformOp:translate = (1.7070484161376953, 1.2816060781478882, -1.7881393432617188e-7)
+                    token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+            }
+
+            over "PlasticPail_A02_PR_V_NVD_01"
+            {
+                quatf xformOp:orient = (0.99979323, -0.019951973, 0.0038978106, 0.0004709605)
+                double3 xformOp:translate = (-2.2375686168670654, -0.609782338142395, -0.001474425196647644)
+                token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:scale:unitsResolve"]
+            }
+
+            over "WarningSign_A01_PR_NVD_01"
+            {
+                quatf xformOp:orient = (0.041938428, 0.00018060218, 0.00010687936, 0.9991202)
+                double3 xformOp:translate = (-2.2395458221435547, -0.958996057510376, -2.9802322387695312e-8)
+                token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale", "xformOp:scale:unitsResolve"]
+            }
+        }
+    }
+
+    def Mesh "Disk"
+    {
+        float3[] extent = [(-0.5, -0.5, 0), (0.5, 0.5, 0)]
+        int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+        int[] faceVertexIndices = [0, 1, 32, 1, 2, 32, 2, 3, 32, 3, 4, 32, 4, 5, 32, 5, 6, 32, 6, 7, 32, 7, 8, 32, 8, 9, 32, 9, 10, 32, 10, 11, 32, 11, 12, 32, 12, 13, 32, 13, 14, 32, 14, 15, 32, 15, 16, 32, 16, 17, 32, 17, 18, 32, 18, 19, 32, 19, 20, 32, 20, 21, 32, 21, 22, 32, 22, 23, 32, 23, 24, 32, 24, 25, 32, 25, 26, 32, 26, 27, 32, 27, 28, 32, 28, 29, 32, 29, 30, 32, 30, 31, 32, 31, 0, 32]
+        normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+            interpolation = "faceVarying"
+        )
+        point3f[] points = [(0.5, 0, 0), (0.4903926, 0.09754517, 0), (0.46193972, 0.1913417, 0), (0.4157348, 0.27778512, 0), (0.35355338, 0.35355338, 0), (0.27778512, 0.4157348, 0), (0.1913417, 0.46193972, 0), (0.09754517, 0.4903926, 0), (3.061617e-17, 0.5, 0), (-0.09754517, 0.4903926, 0), (-0.1913417, 0.46193972, 0), (-0.27778512, 0.4157348, 0), (-0.35355338, 0.35355338, 0), (-0.4157348, 0.27778512, 0), (-0.46193972, 0.1913417, 0), (-0.4903926, 0.09754517, 0), (-0.5, 6.123234e-17, 0), (-0.4903926, -0.09754517, 0), (-0.46193972, -0.1913417, 0), (-0.4157348, -0.27778512, 0), (-0.35355338, -0.35355338, 0), (-0.27778512, -0.4157348, 0), (-0.1913417, -0.46193972, 0), (-0.09754517, -0.4903926, 0), (-9.184851e-17, -0.5, 0), (0.09754517, -0.4903926, 0), (0.1913417, -0.46193972, 0), (0.27778512, -0.4157348, 0), (0.35355338, -0.35355338, 0), (0.4157348, -0.27778512, 0), (0.46193972, -0.1913417, 0), (0.4903926, -0.09754517, 0), (0, 0, 0)]
+        texCoord2f[] primvars:st = [(1, 0.5), (0.99039257, 0.59754515), (0.5, 0.5), (0.99039257, 0.59754515), (0.9619397, 0.6913417), (0.5, 0.5), (0.9619397, 0.6913417), (0.91573477, 0.7777851), (0.5, 0.5), (0.91573477, 0.7777851), (0.8535534, 0.8535534), (0.5, 0.5), (0.8535534, 0.8535534), (0.7777851, 0.91573477), (0.5, 0.5), (0.7777851, 0.91573477), (0.6913417, 0.9619397), (0.5, 0.5), (0.6913417, 0.9619397), (0.59754515, 0.99039257), (0.5, 0.5), (0.59754515, 0.99039257), (0.5, 1), (0.5, 0.5), (0.5, 1), (0.40245482, 0.99039257), (0.5, 0.5), (0.40245482, 0.99039257), (0.3086583, 0.9619397), (0.5, 0.5), (0.3086583, 0.9619397), (0.22221488, 0.91573477), (0.5, 0.5), (0.22221488, 0.91573477), (0.14644662, 0.8535534), (0.5, 0.5), (0.14644662, 0.8535534), (0.0842652, 0.7777851), (0.5, 0.5), (0.0842652, 0.7777851), (0.038060278, 0.6913417), (0.5, 0.5), (0.038060278, 0.6913417), (0.0096074045, 0.59754515), (0.5, 0.5), (0.0096074045, 0.59754515), (0, 0.5), (0.5, 0.5), (0, 0.5), (0.0096074045, 0.40245482), (0.5, 0.5), (0.0096074045, 0.40245482), (0.038060278, 0.3086583), (0.5, 0.5), (0.038060278, 0.3086583), (0.0842652, 0.22221488), (0.5, 0.5), (0.0842652, 0.22221488), (0.14644662, 0.14644662), (0.5, 0.5), (0.14644662, 0.14644662), (0.22221488, 0.0842652), (0.5, 0.5), (0.22221488, 0.0842652), (0.3086583, 0.038060278), (0.5, 0.5), (0.3086583, 0.038060278), (0.40245482, 0.0096074045), (0.5, 0.5), (0.40245482, 0.0096074045), (0.5, 0), (0.5, 0.5), (0.5, 0), (0.59754515, 0.0096074045), (0.5, 0.5), (0.59754515, 0.0096074045), (0.6913417, 0.038060278), (0.5, 0.5), (0.6913417, 0.038060278), (0.7777851, 0.0842652), (0.5, 0.5), (0.7777851, 0.0842652), (0.8535534, 0.14644662), (0.5, 0.5), (0.8535534, 0.14644662), (0.91573477, 0.22221488), (0.5, 0.5), (0.91573477, 0.22221488), (0.9619397, 0.3086583), (0.5, 0.5), (0.9619397, 0.3086583), (0.99039257, 0.40245482), (0.5, 0.5), (0.99039257, 0.40245482), (1, 0.5), (0.5, 0.5)] (
+            interpolation = "faceVarying"
+        )
+        uniform token subdivisionScheme = "none"
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+}
+
